@@ -132,7 +132,7 @@ body:not(.touch) #segs{height:9px;gap:2px;margin:2px 0}body:not(.touch) .meter{g
   <div class="cap">BY Andrei GG</div>
   <p id="tag">Shave past traffic to build your combo.</p>
   <div class="row"><span class="cap" id="hlabel">Level</span><b class="disp" id="hbal">1</b></div>
-  <div class="row"><button class="go" id="play">Play</button><button class="alt" data-go="online">Two-player Duel</button><button class="alt" data-go="garage">Garage</button></div>
+  <div class="row"><button class="go" id="play">Play</button><button class="alt" data-go="online">Multiplayer · Duel</button><button class="alt" data-go="garage">Garage</button></div>
   <button class="alt" id="resume" hidden>Resume run</button>
   <details><summary>How to play</summary><div><p>On a phone or tablet: use the on-screen buttons. You can slide your thumb between the two arrows. Turn the phone sideways for a wider view.</p><p>Steer: arrows or A and D. Gas: up or W. Brake: down or S. Drift: Space with steering. Nitro: Shift or N. High beams: L. Beacon: B. Camera: C. Minimap: M. Pause: Esc or P.</p><p id="abhelp" hidden>Abilities: 1 Jump, 2 Slow-mo, 3 Ghost, 4 Blast, 5 Magnet. In Duel, player 2 uses 6 to 0.</p><p>Duel: player 1 uses WASD, Left Shift and Space. Player 2 uses the arrows, Right Shift and the full stop key.</p></div></details>
   <div class="row"><button class="alt" data-go="ranks">My records</button><button class="alt" data-go="settings">Settings</button><button class="alt" id="fsbtn" hidden>Full screen</button></div>
@@ -153,7 +153,7 @@ body:not(.touch) #segs{height:9px;gap:2px;margin:2px 0}body:not(.touch) .meter{g
   <div class="step" id="st3" hidden><h2>Choose your ride</h2><div class="cap" id="summary"></div><div class="cards three" id="cars"></div><h3>Paint</h3><div class="row" id="paints"></div><h3>Gear</h3><div class="cards three" id="gear"></div></div>
   <div class="row"><button class="alt" id="back">← Back</button><button class="go" id="next">Next</button><button class="go" id="start">Start</button></div>
  </section>
- <section class="screen" id="s-online" hidden><h2>Two-player Duel</h2><p>Share one keyboard. Player 1 uses WASD, Left Shift and Space. Player 2 uses the arrows, Right Shift and the full stop key.</p><button class="alt" id="duelbtn">Two-player duel on this keyboard</button><div id="netbox" hidden><p id="netstat" role="status"></p>
+ <section class="screen" id="s-online" hidden><h2>Race friends</h2><button class="alt" id="duelbtn">Two-player duel on this keyboard</button><div id="netbox"><p id="netstat" role="status"></p>
   <div id="lobby" class="row"><button class="go" id="create">Create room</button><input id="code" maxlength="5" placeholder="CODE" autocomplete="off" aria-label="Join code"><button class="alt" id="join">Join</button></div>
   <div id="inroom" hidden><div id="roomcode"></div><div class="row"><button class="go" id="go">Start race</button><button class="alt" id="copy">Copy code</button><button class="alt" id="leave">Leave room</button></div><ul id="racers"></ul></div></div><button class="alt" data-go="home">← Back</button></section>
  <section class="screen" id="s-ranks" hidden><h2>My records</h2><div id="boardbox" hidden><div class="row" id="boards"></div><ol id="board"></ol><p id="boardnote" class="note"></p></div><h3>Your progress</h3><div id="prog"><b id="lvl" class="disp"></b><div class="xp"><i id="xpfill"></i></div><span id="stats" class="note"></span><span id="saved" class="note"></span></div><div class="scroll"><table id="records"></table></div><button class="alt" data-go="home">← Back</button></section>
@@ -249,6 +249,53 @@ async function renderBoard(){
  put("boardnote",boardState||(list.length?"★ means owner powers were available in that run.":"No scores yet in this mode. Finish or pause a run to post one."));
 }
 
+/* online rooms for the website version: players connect directly to the room creator (PeerJS) */
+let peerLib=null;
+function loadPeer(){
+ if(window.Peer)return Promise.resolve();
+ const add=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>{t.remove();no()};document.head.append(t)});
+ return peerLib=peerLib||add("https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js").catch(()=>add("https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js")).catch(()=>{peerLib=null;throw new Error("Could not load the online service. Check your internet.")});
+}
+const p2pRooms={async join(name,{host}){
+ await loadPeer();
+ const hostId="racerunners-andreigg-"+name,peer=host?new Peer(hostId):new Peer(),links=new Map(),others=new Map();
+ let mine={},changed=()=>{},lost=()=>{},dead=false,timer=0,hostSeen=Date.now();
+ const send=(c,m)=>{if(c.open)try{c.send(m)}catch(e){}};
+ const close=()=>{dead=true;clearInterval(timer);peer.destroy()};
+ const fail=()=>{if(dead)return;close();lost()};
+ const gone=id=>{if(!links.delete(id)&&!others.has(id))return;others.delete(id);if(host)for(const c of links.values())send(c,{gone:id});changed()};
+ const state=v=>v&&typeof v==="object"&&JSON.stringify(v).length<600;
+ await new Promise((ok,no)=>{
+  const limit=setTimeout(()=>{close();no(new Error(host?"The online service did not answer. Try again.":"Could not connect. Check the code, and keep the creator's game open."))},15000);
+  const done=()=>{clearTimeout(limit);ok()};
+  peer.on("error",e=>{const missing=e&&e.type==="peer-unavailable";if(missing||!(links.size||others.size)){clearTimeout(limit);if(!dead){close();no(new Error(missing?"No room has that code. Check it, and keep the creator's game open.":"Online connection failed ("+(e&&e.type||"error")+"). Try again or use another network."));lost()}}});
+  peer.on("disconnected",()=>{if(!dead&&!peer.destroyed)setTimeout(()=>{if(!dead&&!peer.destroyed&&peer.disconnected)peer.reconnect()},1000)});
+  peer.on("open",()=>{
+   if(host)return done();
+   if(links.size)return;
+   const c=peer.connect(hostId,{serialization:"json"});links.set(hostId,c);
+   c.on("open",()=>{hostSeen=Date.now();send(c,{s:mine})});
+   c.on("data",m=>{if(!m)return;hostSeen=Date.now();if(m.full){close();clearTimeout(limit);no(new Error("That room is full (4 players)."));lost();return}if(m.gone){others.delete(m.gone);changed()}else if(typeof m.id==="string"&&state(m.s)){others.set(m.id,{s:m.s,seen:Date.now()});changed();done()}});
+   c.on("close",fail);
+  });
+  if(host)peer.on("connection",c=>{
+   c.on("open",()=>{
+    if(links.size>=3){send(c,{full:1});setTimeout(()=>c.close(),500);return}
+    links.set(c.peer,c);send(c,{id:peer.id,s:mine});for(const[id,o]of others)send(c,{id,s:o.s});
+   });
+   c.on("data",m=>{if(!links.has(c.peer)||!m||!state(m.s))return;others.set(c.peer,{s:m.s,seen:Date.now()});for(const[id,o]of links)if(id!==c.peer)send(o,{id:c.peer,s:m.s});changed()});
+   c.on("close",()=>gone(c.peer));
+  });
+ });
+ const push=()=>{for(const c of links.values())send(c,host?{id:peer.id,s:mine}:{s:mine})};
+ timer=setInterval(()=>{push();const old=Date.now()-20000;if(host){for(const[id,o]of others)if(o.seen<old){const c=links.get(id);gone(id);if(c)c.close()}}else if(hostSeen<old)fail()},2000);
+ return{
+  presence(v){mine=v;push();return Promise.resolve()},
+  peers(){return[{peer:peer.id,presence:mine,sameTab:true},...[...others].map(([id,o])=>({peer:id,presence:o.s,sameTab:false}))]},
+  onPeers(a,b){changed=a;lost=b;a()},
+  leave(){close();return Promise.resolve()}
+ };
+}};
 let rooms=null,roomApi=null;
 const net={room:null,code:"",joined:0,joinedAt:0,race:0,seen:0,fin:0,starting:false,ghost:new Map(),sent:0,busy:false,names:{},msg:""};
 const finite=(v,a,b)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):a;
@@ -277,20 +324,20 @@ function beginRace(id){
 function renderRoom(){
  const on=!!net.room;$("lobby").hidden=on;$("inroom").hidden=!on;
  for(const id of["create","join"])$(id).disabled=!rooms||net.busy;
- put("netstat",net.msg||(!rooms?"Online racing is not available in this view. Friends need to be signed in and invited to this page by email.":on?(leader()&&leader().sameTab?"Share the code. Press Start race when everyone is listed.":"Waiting for the host to start the race."):"Create a room and send the code to a friend who has this page open, or enter theirs."));
+ put("netstat",net.msg||(!rooms?"Online racing is not available in this view.":on?(leader()&&leader().sameTab?"Share the code. Press Start race when everyone is listed.":"Waiting for the host to start the race."):"Create a room and send the code to a friend who has this game open, or enter theirs. Up to 4 players."));
  if(!on)return;put("roomcode",net.code);const l=leader();$("go").disabled=!(l&&l.sameTab);
  const list=peersNow(),sig=JSON.stringify(list.map(q=>[q.peer,q.by,q.presence.paint,q.presence.race===net.race&&q.presence.fin,net.names[q.by],l&&q.peer===l.peer]));if(sig===net.sig)return;net.sig=sig;
  $("racers").replaceChildren(...list.map((q,i)=>{const li=document.createElement("li"),c=document.createElement("b"),w=document.createElement("span"),v=document.createElement("small");c.textContent="●";c.style.color=PAINTS[finite(q.presence.paint,0,7)|0];w.textContent=(net.names[q.by]||"Racer "+(i+1))+(q.sameTab?" (you)":"");v.textContent=q.presence.race===net.race&&q.presence.fin>0?finite(q.presence.fin,0,1e5).toFixed(1)+" s":l&&q.peer===l.peer?"host":"";li.append(c,w,v);return li}));
  const need=list.map(q=>q.by).filter(b=>b&&!(b in net.names));if(need.length&&userApi){need.forEach(b=>net.names[b]="");userApi.profiles(need).then(ps=>{for(const b of need)net.names[b]=(ps[b]||{}).name||"";net.sig=""})}
 }
-async function enter(code){
+async function enter(code,host=false){
  if(!rooms||net.busy)return;if(!/^[A-Z0-9]{5}$/.test(code)){net.msg="Enter the 5-character code your friend sent.";renderRoom();return}
  net.busy=true;net.msg="Joining…";renderRoom();
- try{const r=await rooms.join("race-"+code.toLowerCase());Object.assign(net,{room:r,code,joined:Date.now(),joinedAt:performance.now(),race:0,seen:0,go:0,fin:0,sig:"",msg:""});r.onPeers(()=>renderRoom(),()=>{net.room=null;net.msg="The room connection ended. Join the code again.";renderRoom()});sendNow()}
- catch(e){net.msg="Could not join that room ("+(e&&e.code||"error")+"). Check that you were invited to this page, then try again."}
+ try{const r=await rooms.join("race-"+code.toLowerCase(),{host});Object.assign(net,{room:r,code,joined:host?1:Date.now(),joinedAt:performance.now(),race:0,seen:0,go:0,fin:0,sig:"",msg:""});r.onPeers(()=>renderRoom(),()=>{net.room=null;net.msg="The room connection ended. Join the code again.";renderRoom()});sendNow()}
+ catch(e){net.msg=e&&e.message||"Could not join that room. Try again."}
  net.busy=false;renderRoom();
 }
-$("create").onclick=()=>enter(Array.from({length:5},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.random()*31|0]).join(""));
+$("create").onclick=()=>enter(Array.from({length:5},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.random()*31|0]).join(""),true);
 $("join").onclick=()=>enter($("code").value.trim().toUpperCase());
 $("code").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")$("join").click()});
 $("go").onclick=()=>{net.go=Date.now();sendNow()};
@@ -299,7 +346,7 @@ $("leave").onclick=()=>{if(net.room)net.room.leave().catch(()=>{});net.room=null
 
 function role(label){put("role",label);$("role").classList.toggle("boss",boss);put("tag",boss?"Owner powers active: abilities and cheats are yours.":"Shave past traffic to build your combo.")}
 async function connect(){
- if(!window.claude||!claude.use){boardState="The shared leaderboard is not available in this view.";renderBoard();renderRoom();return}
+ if(!window.claude||!claude.use){rooms=p2pRooms;boardState="The shared leaderboard is not available in this view.";renderBoard();renderRoom();return}
  claude.use("user").then(async u=>{userApi=u;if(!u)return;const m=await u.me();me=m;boss=!!(m.isOwner||m.canEdit);put("me",m.name||"Player");role(m.isOwner?"OWNER":m.canEdit?"ADMIN":"PLAYER");menu();renderBoard()});
  claude.use("room").then(r=>{rooms=r;renderRoom()});
  const[d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
