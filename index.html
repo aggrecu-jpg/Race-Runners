@@ -132,6 +132,7 @@ body #dash #spd.k4{font-size:25px!important;color:#7ff6ff;text-shadow:0 0 10px #
   <h1>Race<br>Runners</h1>
   <div class="cap">BY Andrei GG</div>
   <p id="tag">Shave past traffic to build your combo.</p>
+  <p class="note">Earn €1 for every 5 points. Spend it in the Garage and on new roads.</p>
   <div class="row"><span class="cap" id="hlabel">Level</span><b class="disp" id="hbal">1</b></div>
   <div class="row"><button class="go" id="play">Play</button><button class="alt" data-go="online">Multiplayer · Duel</button><button class="alt" data-go="garage">Garage</button></div>
   <button class="alt" id="resume" hidden>Resume run</button>
@@ -150,16 +151,16 @@ body #dash #spd.k4{font-size:25px!important;color:#7ff6ff;text-shadow:0 0 10px #
  <section class="screen" id="s-setup" hidden>
   <div id="steps"></div>
   <div class="step" id="st0"><h2>Choose a mode</h2><div class="cards" id="modes"></div></div>
-  <div class="step" id="st1" hidden><h2>Choose a road</h2><div class="cards" id="maps"></div></div>
+  <div class="step" id="st1" hidden><h2>Choose a road</h2><div class="cap" id="mapbal"></div><p class="note" id="mapnote" role="status"></p><div class="cards" id="maps"></div></div>
   <div class="step" id="st2" hidden><h2>How packed is it?</h2><div class="cards" id="traffic"></div><h3>Extra chaos</h3><div class="row" id="big"></div></div>
-  <div class="step" id="st3" hidden><h2>Choose your ride</h2><div class="cap" id="summary"></div><div class="cards three" id="cars"></div><h3>Paint</h3><div class="row" id="paints"></div><h3>Gear</h3><div class="cards three" id="gear"></div></div>
+  <div class="step" id="st3" hidden><h2>Choose your ride</h2><div class="cap" id="summary"></div><div class="cap" id="shopbal" style="color:var(--a)"></div><p class="note" id="shopnote" role="status"></p><div class="cards three" id="cars"></div><h3>Paint</h3><div class="row" id="paints"></div><h3>Gear</h3><div class="cards three" id="gear"></div></div>
   <div class="row"><button class="alt" id="back">← Back</button><button class="go" id="next">Next</button><button class="go" id="start">Start</button></div>
  </section>
  <section class="screen" id="s-online" hidden><h2>Race friends</h2><button class="alt" id="duelbtn">Two-player duel on this keyboard</button><div id="netbox"><p id="netstat" role="status"></p>
   <div id="lobby" class="row"><button class="go" id="create">Create room</button><input id="code" maxlength="5" placeholder="CODE" autocomplete="off" aria-label="Join code"><button class="alt" id="join">Join</button></div>
   <div id="inroom" hidden><div id="roomcode"></div><div class="row"><button class="go" id="go">Start race</button><button class="alt" id="copy">Copy code</button><button class="alt" id="leave">Leave room</button></div><ul id="racers"></ul></div></div><button class="alt" data-go="home">← Back</button></section>
  <section class="screen" id="s-ranks" hidden><h2>My records</h2><div id="boardbox" hidden><div class="row" id="boards"></div><ol id="board"></ol><p id="boardnote" class="note"></p></div><h3>Your progress</h3><div id="prog"><b id="lvl" class="disp"></b><div class="xp"><i id="xpfill"></i></div><span id="stats" class="note"></span><span id="saved" class="note"></span></div><div class="scroll"><table id="records"></table></div><button class="alt" data-go="home">← Back</button></section>
- <section class="screen" id="s-settings" hidden><h2>Settings</h2><div class="row" id="cheats"></div><h3>Your name</h3><div class="row"><input id="pname" maxlength="16" placeholder="Type a name" autocomplete="off" aria-label="Your name" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="setname">Change name</button></div><p class="note" id="namemsg" role="status"></p><h3>Owner</h3><div class="row" id="ownin"><input id="ocode" type="password" maxlength="24" placeholder="Owner code" autocomplete="off" aria-label="Owner code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="unlock">Unlock</button></div><div class="row" id="ownout" hidden><span class="note">Owner powers are on for this browser.</span><button class="alt" id="lock">Lock this device</button></div><p class="note" id="ownmsg" role="status"></p><div id="vzbox" style="width:100%;display:flex;flex-direction:column;gap:10px"><h3>Vortex Zero</h3><div class="row" id="vzin"><input id="vcode" type="password" maxlength="24" placeholder="Car code" autocomplete="off" aria-label="Vortex Zero code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="vzunlock">Unlock car</button></div><div class="row" id="vzout" hidden><span class="note">Vortex Zero is unlocked on this device. It does not give owner powers.</span><button class="alt" id="vzlock">Remove car</button></div><p class="note" id="vzmsg" role="status"></p></div><h3>Radio</h3><div class="row" id="radio"></div><div class="row"><button class="alt" id="addsong">Add my own song</button><button class="alt" id="rmsongs" hidden>Remove my songs</button><input type="file" id="songfile" accept="audio/*" multiple hidden></div><p class="note">Press T while driving for the next track. Songs you add stay in this browser on your device and are not uploaded.</p><p class="note" id="songmsg" role="status"></p><button class="alt" data-go="home">← Back</button></section>
+ <section class="screen" id="s-settings" hidden><h2>Settings</h2><div class="row" id="cheats"></div><h3>Your name</h3><div class="row"><input id="pname" maxlength="16" placeholder="Type a name" autocomplete="off" aria-label="Your name" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="setname">Change name</button></div><p class="note" id="namemsg" role="status"></p><h3>Owner</h3><div class="row" id="ownin"><input id="ocode" type="password" maxlength="24" placeholder="Owner code" autocomplete="off" aria-label="Owner code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="unlock">Unlock</button></div><div class="row" id="ownout" hidden><span class="note">Owner powers are on for this browser.</span><button class="alt" id="lock">Lock this device</button></div><p class="note" id="ownmsg" role="status"></p><div id="vzbox" style="width:100%;display:flex;flex-direction:column;gap:10px"><h3>Secret code</h3><div class="row" id="vzin"><input id="vcode" type="password" maxlength="24" placeholder="Secret code" autocomplete="off" aria-label="Secret code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="vzunlock">Use code</button></div><div class="row" id="vzout" hidden><span class="note">A secret car is unlocked on this device. It does not give owner powers.</span><button class="alt" id="vzlock">Remove secret car</button></div><p class="note" id="vzmsg" role="status"></p></div><h3>Radio</h3><div class="row" id="radio"></div><div class="row"><button class="alt" id="addsong">Add my own song</button><button class="alt" id="rmsongs" hidden>Remove my songs</button><input type="file" id="songfile" accept="audio/*" multiple hidden></div><p class="note">Press T while driving for the next track. Songs you add stay in this browser on your device and are not uploaded.</p><p class="note" id="songmsg" role="status"></p><button class="alt" data-go="home">← Back</button></section>
 </div>
 <div class="hud" id="tl"><div class="cap">Score</div><div class="big" id="score">0</div><div id="combo">x1</div><div class="cap" id="info"></div></div>
 <div class="hud" id="tr"><div class="cap">Best</div><div class="big" id="best">0</div><div class="cap" id="ballabel">Level</div><div class="big" id="bal">1</div></div>
@@ -197,7 +198,7 @@ const CARS=[
 const PAINTS=["#2fc7ff","#ff4757","#38d6ff","#7cff6b","#b56bff","#f4f4f4","#222633","#ff8ad0"];
  const TRAFFIC=[["Light","Open road. Good for practising drifts.",1.7],["Normal","A steady flow with room to weave.",1],["Busy","Tight gaps and plenty of near misses.",.75],["Chaos","Packed lanes. Expect trouble.",.56]];
 const MAPDESC={"Green highway":"Daytime motorway, gantry signs and wind turbines.","Night city":"Neon towers and street lights.","Coast":"Palm trees and bright sky.","Desert":"Cacti and red mesas.","Snow pass":"Pines under a pale sky.","Rain city":"Wet asphalt and glowing reflections."};
-const GEAR=[["beams","High beams · L","Flash for 15 s so drivers ahead move over. 60 s recharge."],["brakes","Ceramic brakes","Stop almost twice as hard. The discs glow orange."],["beacon","Blue beacon · B","Traffic clears your lane for 15 s. 60 s recharge."]];
+const GEAR=[["beams","High beams · L","Your lights flash for 15 s and drivers ahead move out of your lane. 60 s recharge."],["brakes","Ceramic brakes","Stop more than twice as hard. Glowing discs and sparks."],["beacon","Blue beacon · B","Flashing blue and red light. Traffic clears your lane for 15 s. 60 s recharge."]];
 const MAPS={
  "Green highway":{top:"#6fa8e8",hz:"#c4dcf4",g:"#79bd55",road:"#454b5c",obj:"highway"},
  "Night city":{top:"#050817",hz:"#4a2c6e",g:"#151a2c",road:"#2b2e3d",obj:"tower",night:1},
@@ -207,13 +208,27 @@ const MAPS={
  "Rain city":{top:"#232b35",hz:"#697583",g:"#2c343a",road:"#1f252d",obj:"tower",night:1,rain:1}};
 const SEA={top:"#3b8fd8",hz:"#cdeefa",g:"#0f6fa8",road:"#1283bd",obj:"buoy"};
 const MODES=["Free roam","Police chase","Rival race","Score rush","Swim","Duel"];
-const BLURB={"Free roam":"Endless traffic. Chase your best score.","Police chase":"Up to three patrol cars hunt you. Stay fast.","Rival race":"5 km against three rivals.","Score rush":"Reach 100,000 points as fast as you can.","Swim":"Swim the bay and slip past the boats.","Duel":"Two players, one keyboard. First to 3 km wins."};
-const S={name:"",car:8,paint:0,map:"Green highway",traffic:1,beams:true,brakes:false,beacon:true,mode:"Free roam",god:true,nitro:true,sound:true,radio:true,track:0,quick:true,chrome:/CrOS/.test(navigator.userAgent),chromeSet:false,insane:false,hq:true,hood:false};
+const BLURB={"Free roam":"Endless traffic. Chase your best score.","Police chase":"Up to three patrol cars hunt you. Stay fast.","Rival race":"5 km against three rivals.","Score rush":"Reach 100,000 points as fast as you can.","Swim":"Swim the bay and slip past the boats.","Duel":"Two players, one keyboard. First to 3 km wins. Crash and you lose."};
+const S={name:"",car:0,paint:0,map:"Green highway",traffic:1,beams:true,brakes:false,beacon:true,mode:"Free roam",god:true,nitro:true,sound:true,radio:true,track:0,quick:true,chrome:/CrOS/.test(navigator.userAgent),chromeSet:false,insane:false,hq:true,hood:false};
 let rec={};
 try{Object.assign(S,JSON.parse(localStorage.gr_set||"{}"));rec=JSON.parse(localStorage.gr_rec||"{}")}catch(e){}
 if(!CARS[S.car])S.car=8;if(!MAPS[S.map])S.map="Green highway";if(!TRAFFIC[S.traffic])S.traffic=1;if(!MODES.includes(S.mode))S.mode="Free roam";
 const save=()=>{stats.ts=Date.now();try{localStorage.gr_set=JSON.stringify(S);localStorage.gr_rec=JSON.stringify(rec);localStorage.gr_stats=JSON.stringify(stats)}catch(e){}cloudSoon()};
 const fmt=n=>Math.round(n).toLocaleString("en");
+/* shop: €1 for every 5 points. Pixel 90, Nexora X1 and the Green highway are free. The owner has everything. */
+const RATE=5,PRICE={c1:2000,c2:2000,c6:2000,c3:5000,c4:5000,c5:10000,c7:10000,mCoast:2000,mDesert:2000,"mSnow pass":5000,"mNight city":5000,"mRain city":10000,beams:2000,brakes:5000,beacon:10000};
+const owns=()=>Array.isArray(stats.own)?stats.own.filter(k=>Object.prototype.hasOwnProperty.call(PRICE,k)):[];
+const has=k=>boss||!(k in PRICE)||owns().includes(k),fitted=k=>S[k]&&has(k),mapName=()=>has("m"+S.map)?S.map:"Green highway";
+const money=()=>Math.max(0,Math.floor((stats.earned||0)-owns().reduce((s,k)=>s+PRICE[k],0)));
+let asking="",shopNote="";
+/* first tap asks, second tap buys. Returns true when the item may be used now. */
+function buy(k,name){
+ if(has(k)){asking="";shopNote="";return true}
+ const need=PRICE[k]-money();
+ if(need>0){asking="";shopNote=`${name} costs €${fmt(PRICE[k])}. You need €${fmt(need)} more. Drive to earn it.`;return false}
+ if(asking!==k){asking=k;shopNote=`Tap ${name} again to buy it for €${fmt(PRICE[k])}.`;return false}
+ stats.own=[...owns(),k];asking="";shopNote=`You bought ${name}.`;beep(880);return true}
+const tag=(k,mine)=>`<span class="tag">${has(k)?mine:asking===k?"TAP AGAIN TO BUY":"BUY €"+fmt(PRICE[k])}</span>`;
 const cleanName=v=>typeof v==="string"?[...v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/\s+/g," ").trim()].slice(0,16).join("").trim():"";
 function showName(){put("me",cleanName(S.name)||(window.claude?me&&me.name||"Player":boss?"Andrei GG":"Guest"));if(document.activeElement!==$("pname"))$("pname").value=cleanName(S.name)}
 function changeName(){S.name=cleanName($("pname").value);$("pname").value=S.name;$("pname").blur();save();showName();sendNow();if(typeof publishScore==="function")publishScore();put("namemsg",S.name?"Name changed to "+S.name+".":"Name reset.")}
@@ -232,7 +247,7 @@ async function cloudWrite(){if(writing||!dirty||!saveRef)return;writing=true;dir
  writing=false;showProgress();if(dirty)cloudT=setTimeout(cloudWrite,2000)}
 function merge(d){
  if(!d)return;const st=d.stats||{},newer=num(st.ts)>stats.ts;
- for(const k of["xp","km","runs"])stats[k]=Math.max(stats[k],num(st[k]));
+ for(const k of["xp","km","runs","earned"])stats[k]=Math.max(num(stats[k]),num(st[k]));if(Array.isArray(st.own))stats.own=[...new Set([...owns(),...st.own.filter(k=>typeof k==="string")])];
  for(const m of[...MODES,"Online race"]){const c=(d.rec||{})[m];if(!c)continue;const r=rec[m]=rec[m]||{};if(num(c.score)>(r.score||0)){r.score=num(c.score);r.pw=!!c.pw}if(num(c.combo)>(r.combo||0))r.combo=num(c.combo);if(num(c.time)&&(!r.time||c.time<r.time)){r.time=c.time;r.tpw=!!c.tpw}}
  if(newer&&d.S&&state==="menu"){for(const k in S)if(typeof d.S[k]===typeof S[k]&&k!=="mode")S[k]=d.S[k];if(!CARS[S.car])S.car=8;if(!MAPS[S.map])S.map="Green highway";if(!TRAFFIC[S.traffic])S.traffic=1;if(!PAINTS[S.paint])S.paint=0;size()}
 }
@@ -317,7 +332,7 @@ function others(){
 const leader=()=>peersNow().slice().sort((a,b)=>finite(a.presence.t,0,9e15)-finite(b.presence.t,0,9e15)||(a.peer<b.peer?-1:1))[0];
 function sendNow(){
  if(!net.room)return;const p=players[0];
- const d={gr:1,t:net.joined,paint:S.paint,car:carIx(),name:cleanName(S.name),race:net.race,go:net.go||0,x:+p.x.toFixed(2),z:+p.z.toFixed(1),v:online()&&state==="play"&&count<=0?+p.v.toFixed(1):0,fin:+net.fin.toFixed(2)};
+ const d={gr:1,t:net.joined,paint:S.paint,car:carIx(),name:cleanName(S.name),race:net.race,out:net.out||0,go:net.go||0,x:+p.x.toFixed(2),z:+p.z.toFixed(1),v:online()&&state==="play"&&count<=0?+p.v.toFixed(1):0,fin:+net.fin.toFixed(2)};
  net.room.presence(d).catch(()=>{});
 }
 function netTick(t){
@@ -327,15 +342,15 @@ function netTick(t){
  if(go&&go!==net.seen){net.seen=go;if(l.sameTab||performance.now()-net.joinedAt>2500)beginRace(go)}
 }
 function beginRace(id){
- net.race=id;net.fin=0;net.ghost.clear();S.mode="Online race";net.starting=true;start();
+ net.race=id;net.fin=0;net.out=0;net.ghost.clear();S.mode="Online race";net.starting=true;start();
  const order=peersNow().map(q=>q.peer).sort(),mine=peersNow().find(q=>q.sameTab);const slot=mine?order.indexOf(mine.peer):0;players[0].x=LANES[slot%4];sendNow()}
 function renderRoom(){
  const on=!!net.room;$("lobby").hidden=on;$("inroom").hidden=!on;
  for(const id of["create","join"])$(id).disabled=!rooms||net.busy;
  put("netstat",net.msg||(!rooms?"Online racing is not available in this view.":on?(leader()&&leader().sameTab?"Share the code. Press Start race when everyone is listed.":"Waiting for the host to start the race."):"Create a room and send the code to a friend who has this game open, or enter theirs. Up to 4 players."));
  if(!on)return;put("roomcode",net.code);const l=leader();$("go").disabled=!(l&&l.sameTab);
- const list=peersNow(),sig=JSON.stringify(list.map(q=>[q.peer,q.by,q.presence.paint,q.presence.name,q.presence.race===net.race&&q.presence.fin,net.names[q.by],l&&q.peer===l.peer]));if(sig===net.sig)return;net.sig=sig;
- $("racers").replaceChildren(...list.map((q,i)=>{const li=document.createElement("li"),c=document.createElement("b"),w=document.createElement("span"),v=document.createElement("small");c.textContent="●";c.style.color=PAINTS[finite(q.presence.paint,0,7)|0];w.textContent=(cleanName(q.presence.name)||net.names[q.by]||"Racer "+(i+1))+(q.sameTab?" (you)":"");v.textContent=q.presence.race===net.race&&q.presence.fin>0?finite(q.presence.fin,0,1e5).toFixed(1)+" s":l&&q.peer===l.peer?"host":"";li.append(c,w,v);return li}));
+ const list=peersNow(),sig=JSON.stringify(list.map(q=>[q.peer,q.by,q.presence.paint,q.presence.name,q.presence.race===net.race&&q.presence.fin,q.presence.out,net.names[q.by],l&&q.peer===l.peer]));if(sig===net.sig)return;net.sig=sig;
+ $("racers").replaceChildren(...list.map((q,i)=>{const li=document.createElement("li"),c=document.createElement("b"),w=document.createElement("span"),v=document.createElement("small");c.textContent="●";c.style.color=PAINTS[finite(q.presence.paint,0,7)|0];w.textContent=(cleanName(q.presence.name)||net.names[q.by]||"Racer "+(i+1))+(q.sameTab?" (you)":"");v.textContent=q.presence.race===net.race&&q.presence.fin>0?finite(q.presence.fin,0,1e5).toFixed(1)+" s":q.presence.race===net.race&&net.race&&q.presence.out?"wrecked":l&&q.peer===l.peer?"host":"";li.append(c,w,v);return li}));
  const need=list.map(q=>q.by).filter(b=>b&&!(b in net.names));if(need.length&&userApi){need.forEach(b=>net.names[b]="");userApi.profiles(need).then(ps=>{for(const b of need)net.names[b]=(ps[b]||{}).name||"";net.sig=""})}
 }
 async function enter(code,host=false){
@@ -373,23 +388,24 @@ const card=(title,text,color,extra="")=>`<b style="color:${color}">${title}</b><
 const MCOL=["#eaffb8","#7da8ff","#ffb347","#c9a4ff","#4fe8d0","#ff7a9c"];
 const fresh=()=>{state="menu";reset()};
 let screen="home",step=0;
-function show(n,k=0){if(n!=="settings")preview=false;screen=n==="garage"?"setup":n;step=n==="garage"?3:k;if(screen==="setup"&&online()){S.mode="Free roam";fresh()}menu();$("menu").scrollTop=0}
+function show(n,k=0){if(n!=="settings")preview=false;asking="";shopNote="";screen=n==="garage"?"setup":n;step=n==="garage"?3:k;if(screen==="setup"&&online()){S.mode="Free roam";fresh()}menu();$("menu").scrollTop=0}
 function menu(){
  for(const n of["over","home","setup","online","ranks","settings"])$("s-"+n).hidden=screen!==n;
  $("steps").replaceChildren(...["Mode","Road","Traffic","Ride"].map((n,i)=>{const b=document.createElement("button");b.textContent=`0${i+1} ${n}`;b.className=i===step?"on":"";b.onclick=()=>show("setup",i);return b}));
  for(let i=0;i<4;i++)$("st"+i).hidden=step!==i;$("next").hidden=step===3;$("start").hidden=step!==3;
  chips("modes",MODES.map((m,i)=>[card(m,BLURB[m],MCOL[i]),S.mode===m,()=>{if(S.mode!==m){S.mode=m;fresh()}step=1},"card"]));
- chips("maps",Object.keys(MAPS).map(m=>[card(m,MAPDESC[m],MAPS[m].obj==="highway"?"#b8ff3d":"#eafaff"),S.map===m,()=>{S.map=m;step=2},"card"]));
+ chips("maps",Object.keys(MAPS).map(m=>[card(m,MAPDESC[m],MAPS[m].obj==="highway"?"#b8ff3d":"#eafaff",tag("m"+m,mapName()===m?"SELECTED":"OWNED")),mapName()===m,()=>{const had=has("m"+m);if(buy("m"+m,m)){S.map=m;if(had)step=2}},"card"]));
  chips("traffic",TRAFFIC.map(([n,d],i)=>[card(n,d,["#8fd3ff","#eafaff","#ffd36e","#ff7a6b"][i]),S.traffic===i,()=>{S.traffic=i;fresh();step=3},"card"]));
  chips("big",[["INSANE"+(S.insane?": on":": off"),S.insane,()=>{S.insane=!S.insane;fresh()}]]);
- $("summary").textContent=`${S.mode} · ${S.map} · ${TRAFFIC[S.traffic][0]} traffic${S.insane?" · insane":""}`;
- chips("cars",CARS.filter(c=>!c.owner||(boss||vip)&&!duel()).map((c,i)=>[card(c.n,c.d,c.c,[["Top speed",c.top/580],["Acceleration",c.acc/42],["Handling",c.grip/2.8]].map(([l,v])=>`<i>${l}<span style="color:${c.c}"><s style="width:${Math.min(1,v)*100}%"></s></span></i>`).join("")+`<small>${c.top} km/h · ${Math.round(c.top*1.25)} with nitro</small><span class="tag">${carIx()===i?"SELECTED":c.owner?(boss?"OWNER ONLY":"UNLOCKED"):"OWNED"}</span>`),carIx()===i,()=>{S.car=i},"card"]));
+ $("summary").textContent=`${S.mode} · ${mapName()} · ${TRAFFIC[S.traffic][0]} traffic${S.insane?" · insane":""}`;
+ chips("cars",CARS.filter(c=>!c.owner||(boss||vip)&&!duel()).map((c,i)=>[card(c.n,c.d,c.c,[["Top speed",c.top/580],["Acceleration",c.acc/42],["Handling",c.grip/2.8]].map(([l,v])=>`<i>${l}<span style="color:${c.c}"><s style="width:${Math.min(1,v)*100}%"></s></span></i>`).join("")+`<small>${c.top} km/h · ${Math.round(c.top*1.25)} with nitro</small>${c.owner?`<span class="tag">${carIx()===i?"SELECTED":boss?"OWNER ONLY":"UNLOCKED"}</span>`:tag("c"+i,carIx()===i?"SELECTED":"OWNED")}`),carIx()===i,()=>{if(c.owner||buy("c"+i,c.n))S.car=i},"card"]));
  chips("paints",PAINTS.map((c,i)=>["",S.paint===i,()=>S.paint=i,"sw",c]));
- chips("gear",GEAR.map(([k,n,d],i)=>[card(n,d,["#ffe27a","#ff9f2e","#7fa0ff"][i],`<span class="tag">${S[k]?"FITTED":"OFF"}</span>`),S[k],()=>{S[k]=!S[k]},"card"]));
+ chips("gear",GEAR.map(([k,n,d],i)=>[card(n,d,["#ffe27a","#ff9f2e","#7fa0ff"][i],tag(k,S[k]?"FITTED":"OFF")),fitted(k),()=>{const had=has(k);if(buy(k,n.split(" · ")[0]))S[k]=had?!S[k]:true},"card"]));
+ put("shopbal",boss?"Balance €∞":"Balance €"+fmt(money()));put("shopnote",shopNote);put("mapbal",boss?"Balance €∞":"Balance €"+fmt(money()));put("mapnote",shopNote);
  chips("cheats",[...(boss?[["Invincible","god"],["Endless nitro","nitro"],["Instant recharge","quick"]]:[]),["Sound","sound"],["High graphics","hq"],["Hood camera","hood"]].map(([l,k])=>[l+(S[k]?": on":": off"),S[k],()=>{S[k]=!S[k];if(k==="hq")size()}]));
  radioMenu();
  $("records").innerHTML="<tr><th>Mode</th><th>Best score</th><th>Best combo</th><th>Best time</th></tr>"+[...MODES.slice(0,5),"Online race"].map(m=>{const r=rec[m]||{};return`<tr><td>${m}</td><td>${r.score?fmt(r.score):"–"}</td><td>${r.combo?"x"+r.combo:"–"}</td><td>${r.time?r.time.toFixed(1)+" s":"–"}</td></tr>`}).join("");
- $("resume").hidden=state!=="paused";$("gfx").textContent="Chromebook mode: "+(S.chrome?"on":"off");$("snd").textContent=S.sound?"SOUND ON":"SOUND OFF";$("abhelp").hidden=!boss;showProgress();$("hlabel").textContent=boss?"Balance":"Level";$("hbal").textContent=boss?"€∞":level();showName();
+ $("resume").hidden=state!=="paused";$("gfx").textContent="Chromebook mode: "+(S.chrome?"on":"off");$("snd").textContent=S.sound?"SOUND ON":"SOUND OFF";$("abhelp").hidden=!boss;showProgress();$("hlabel").textContent="Balance";$("hbal").textContent=boss?"€∞":"€"+fmt(money());showName();
 }
 $("play").onclick=()=>show("setup",0);$("next").onclick=()=>show("setup",step+1);$("back").onclick=()=>step?show("setup",step-1):show("home");
 $("again").onclick=()=>{if(online())show("online");else start()};$("duelbtn").onclick=()=>{S.mode="Duel";fresh();show("setup",1)};$("ocar").onclick=()=>show("garage");$("gfx").onclick=()=>{setChrome(!S.chrome);menu()};$("snd").onclick=()=>{S.sound=!S.sound;if(S.sound)audio();save();menu()};
@@ -414,12 +430,12 @@ let state="menu",players=[],traffic=[],keys={},msgT=0,showMap=true,clock=0;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),LANE=3.5,LANES=[-5.25,-1.75,1.75,5.25];
 const swim=()=>S.mode==="Swim",duel=()=>S.mode==="Duel";
 /* the owner-only car (always last in the list) falls back to Nexora for everyone else */
-const carIx=()=>CARS[S.car].owner&&(duel()||!(boss||vip))?8:S.car;
+const carIx=()=>CARS[S.car].owner?(duel()||!(boss||vip)?8:S.car):has("c"+S.car)?S.car:0;
 function car(){return swim()?{top:55,acc:5,grip:2,w:1.1,h:.6,len:2}:CARS[carIx()]}
 function reset(){
  clock=0;parts=[];debris=[];ramps=[];meteors=[];flash=0;count=0;const mk=(x,color)=>({x,z:0,v:swim()?3:20,score:0,combo:1,best:1,ct:0,nos:1,flash:0,beacon:0,yaw:0,paid:0,sx:0,cx:null,inv:0,on:[0,0,0,0,0],shake:0,lean:0,spin:0,fcd:0,bcd:0,cd:[0,0,0,0,0],air:0,flip:0,boost:false,brake:false,color,bust:0});
  players=duel()?[mk(-1.75,PAINTS[S.paint]),mk(1.75,S.paint===0||S.paint===2?"#ff4757":"#38d6ff")]:[mk(1.75,PAINTS[S.paint])];
- traffic=[];if(swim()){for(let z=45;z<420;z+=22)spawn(z)}else{path=2;for(let z=45;z<420;z+=rowGap())spawnRow(z)}
+ traffic=[];if(swim()){for(let z=45;z<420;z+=22)spawn(z)}else{path=2;for(let z=duel()||online()?110:45;z<420;z+=rowGap())spawnRow(z)}
  players[0].cops=S.mode==="Police chase"?[{x:-1.75,gap:45}]:[];
  players[0].rivals=S.mode==="Rival race"?[0,1,2].map(i=>({x:LANES[i],z:8+i*7,v:0,top:Math.min(car().top,580)/3.6*(.72+i*.05),color:["#ff4757","#38d6ff","#7cff6b"][i]})):[];
  $("msg").textContent="";
@@ -523,12 +539,12 @@ function resume(){audio();state="play";$("menu").hidden=true;keys={};document.ac
 function end(t){state="over";parts=[];debris=[];if(!duel()){const r=rec[S.mode]=rec[S.mode]||{},sc=Math.round(players[0].score);if(sc>(r.score||0)){r.score=sc;r.pw=usedPower}}save();publishScore();$("menu").hidden=false;const p=players[0],two=duel(),title=t==="Crashed"?"Wrecked":t==="Busted"?"Busted":two?"Winner":"Finish";
  $("otitle").textContent=title;$("oline").textContent={Crashed:"That gap was smaller than it looked.",Busted:"The patrol boxed you in."}[t]||t+".";
  $("ostats").hidden=two;$("oscore").textContent=fmt(p.score);$("obest").textContent=fmt((rec[S.mode]||{}).score||0);$("ocombo").textContent="x"+p.best;
- $("olabel").textContent=boss?"Balance":"Level";$("obal").textContent=boss?"€∞":level();$("oxp").textContent=two?"":"+"+fmt(p.paid)+" XP this run";
+ $("olabel").textContent="Balance";$("obal").textContent=boss?"€∞":"€"+fmt(money());$("oxp").textContent=two?"":"+€"+fmt(p.paid/RATE)+" and +"+fmt(p.paid)+" XP this run";
  $("again").textContent=online()?"Back to room":"Retry";show("over");$("again").focus({preventScroll:true})}
 $("cbtn").onclick=()=>{setChrome(!S.chrome);if(state!=="play")menu()};
 $("start").onclick=start;$("resume").onclick=resume;$("pbtn").onclick=pause;
 
-function toggle(p,k){if(state!=="play"||swim())return;if(k==="flash"&&S.beams&&!p.fcd){p.flash=15;p.fcd=quick()?0:75;say("High beams")}if(k==="beacon"&&S.beacon){if(p.beacon&&quick())p.beacon=0;else if(!p.bcd){p.beacon=15;p.bcd=quick()?0:75;say("Beacon on")}}}
+function toggle(p,k){if(state!=="play"||swim())return;if(k==="flash"&&fitted("beams")&&!p.fcd){p.flash=15;p.fcd=quick()?0:75;say("High beams")}if(k==="beacon"&&fitted("beacon")){if(p.beacon&&quick())p.beacon=0;else if(!p.bcd){p.beacon=15;p.bcd=quick()?0:75;say("Beacon on")}}}
 const BIND=[{left:["KeyA"],right:["KeyD"],gas:["KeyW"],brake:["KeyS"],drift:["Space"],nos:["ShiftLeft","KeyN"]},
  {left:["ArrowLeft"],right:["ArrowRight"],gas:["ArrowUp"],brake:["ArrowDown"],drift:["Period","NumpadDecimal"],nos:["ShiftRight","Enter"]}];
 function input(i,a){if(!duel())return keys["t_"+a]||BIND.some(b=>b[a].some(c=>keys[c]));return BIND[i][a].some(c=>keys[c])||(i===0&&keys["t_"+a])}
@@ -559,15 +575,16 @@ for(const n of["pointerup","pointercancel"])addEventListener(n,e=>hold(e.pointer
 function touchHud(live,p){
  $("touch").hidden=!live;document.body.classList.toggle("playing",live);
  if(!live){for(const id of[...fingers.keys()])hold(id,undefined);return}
- for(const[k,name,cd,fit]of[["flash","LIGHT",p.fcd,S.beams],["beacon","BLUE",p.bcd,S.beacon]]){const b=touchBtns.find(x=>x.dataset.k===k),on=p[k]>0;b.style.visibility=fit&&!swim()?"":"hidden";b.classList.toggle("on",on);const t=on?`${name} ${Math.ceil(p[k])}`:cd>0?`WAIT ${Math.ceil(cd)}`:name;if(b.textContent!==t)b.textContent=t}
+ for(const[k,name,cd,fit]of[["flash","LIGHT",p.fcd,fitted("beams")],["beacon","BLUE",p.bcd,fitted("beacon")]]){const b=touchBtns.find(x=>x.dataset.k===k),on=p[k]>0;b.style.visibility=fit&&!swim()?"":"hidden";b.classList.toggle("on",on);const t=on?`${name} ${Math.ceil(p[k])}`:cd>0?`WAIT ${Math.ceil(cd)}`:name;if(b.textContent!==t)b.textContent=t}
 }
 function drive(p,i,dt){
  const C=car(),top=C.top/3.6*(S.insane?1.35:1);
  if(endless()&&i===0)p.nos=1;
  p.boost=input(i,"nos")&&p.nos>.01;p.brake=input(i,"brake");
  const max=p.boost?top*1.25:top;
- if(input(i,"gas")||p.boost)p.v+=C.acc*(S.insane?1.5:1)*(p.boost?1.8:1)*Math.max(0,1-p.v/max)*dt*1.4;else p.v-=(swim()?1:4)*dt;
- if(p.brake)p.v-=(swim()?8:(S.brakes?68:38)*(C.brk||1))*dt;
+ if(p.brake)p.boost=false;
+ if((input(i,"gas")||p.boost)&&!p.brake)p.v+=C.acc*(S.insane?1.5:1)*(p.boost?1.8:1)*Math.max(0,1-p.v/max)*dt*1.4;else p.v-=(swim()?1:4)*dt;
+ if(p.brake){const grip=fitted("brakes");p.v-=(swim()?8:(grip?70:30)*(C.brk||1))*dt;if(grip&&!swim()&&p.v>15)for(const k of[-1,1])emit(p.x+k*C.w*.5,.35,p.z-C.len*.3,1,{color:"#ff9a2e",life:.3,spread:1.5,up:2.5,size:.3,g:14,vz:p.v*.7})}
  if(p.v>max)p.v-=20*dt;
  if(p.boost&&!(endless()&&i===0))p.nos=Math.max(0,p.nos-.3*dt);
  const steer=(input(i,"right")?1:0)-(input(i,"left")?1:0),drift=input(i,"drift")&&steer&&p.v>(swim()?3:15);
@@ -609,7 +626,20 @@ function wild(dt){
 const wide=(a,b)=>(a.w+b.w)/2*.92,long=(a,b)=>(a.len+b.len)/2;
 const solidP=(p,c)=>p.on[2]<=0&&p.air<(c.big&&!swim()?3:1);
 function laneFree(c,n){return Math.abs(n)<6&&!(c.keep&&c.keep.includes(n))&&!traffic.some(o=>o!==c&&!o.fly&&(Math.abs(o.x-n)<2.4||Math.abs(o.tx-n)<1)&&Math.abs(o.z-c.z)<long(o,c)+9)&&!players.some(p=>Math.abs(p.x-n)<2.6&&Math.abs(p.z-c.z)<14)}
-function yieldLane(c,away){const base=LANES.reduce((a,b)=>Math.abs(b-c.tx)<Math.abs(a-c.tx)?b:a);for(const n of[base+away*LANE,base-away*LANE])if(laneFree(c,n)){c.tx=n;return}}
+const reach=p=>80+p.v*2.8,laneOf=x=>LANES.reduce((best,l,i)=>Math.abs(l-x)<Math.abs(LANES[best]-x)?i:best,0);
+/* move a car one lane away; any car beside it shuffles over too, so nobody drives into anybody */
+function makeRoom(first,dir,p){
+ const group=[first];
+ for(let n=0;n<group.length;n++){const c=group[n],to=laneOf(c.tx)+dir;
+  if(to<0||to>3||Math.abs(LANES[to]-p.x)<2.4)return false;
+  for(const o of traffic)if(!o.fly&&!group.includes(o)&&laneOf(o.tx)===to&&Math.abs(o.z-c.z)<long(o,c)+7)group.push(o)}
+ for(const c of group){if(c.z-p.z<12&&c!==first)return false}
+ for(const c of group){c.tx=LANES[laneOf(c.tx)+dir];c.hurry=1.2}
+ return true}
+function clearLane(p){
+ const far=reach(p);
+ for(const c of traffic){const rel=c.z-p.z;if(c.fly||rel<long(c,car())+3||rel>far||Math.abs(c.tx-p.x)>=2.4)continue;
+  const away=c.tx>=p.x?1:-1;if(!makeRoom(c,away,p))makeRoom(c,-away,p)}}
 function follow(dt,slow){
  const C=car(),list=traffic.filter(c=>!c.fly).sort((a,b)=>b.z-a.z);
  for(let i=0;i<list.length;i++){
@@ -645,6 +675,7 @@ function update(dt){
  if(count>0){const was=Math.ceil(count);count-=dt;if(count<=0){say("GO!");beep(880)}else if(Math.ceil(count)!==was){say(String(Math.ceil(count)));beep(440)}return}
  clock+=dt;const C=car();if(C.owner||god()||endless()||quick())usedPower=true;if(S.insane)wild(dt);
  const prev=players.map(p=>p.z),front0=Math.max(...prev);players.forEach((p,i)=>drive(p,i,dt));
+ for(const p of players)if(p.flash||p.beacon)clearLane(p);
  follow(dt,players.some(p=>p.on[1]>0)?.35:1);
  if(duel()){const[a,b]=players,C=car();if(a.on[2]<=0&&b.on[2]<=0&&Math.abs(a.air-b.air)<1&&Math.abs(a.z-b.z)<C.len&&Math.abs(a.x-b.x)<C.w*.92){
   if(Math.abs(prev[0]-prev[1])>=C.len-.15){const[f,r]=prev[0]>prev[1]?[a,b]:[b,a];r.z=f.z-C.len;r.v=Math.min(r.v,f.v)}
@@ -654,20 +685,19 @@ function update(dt){
   if(c.fly){const f=c.fly;f.vy-=22*dt*slow;f.y+=f.vy*dt*slow;c.x+=f.vx*dt*slow;c.tx=c.x;if(f.y<1.6&&traffic.some(o=>o!==c&&!o.fly&&Math.abs(o.z-c.z)<long(o,c)&&Math.abs(o.x-c.x)<wide(o,c)))f.vy=Math.max(f.vy,7);f.roll+=f.spin*dt*slow;f.yaw+=f.spin*.5*dt*slow;if(f.y<=0){f.y=0;if(f.vy<-4){f.vy*=-.35;f.spin*=.5;f.vx*=.6;emit(c.x,.3,c.z,8,{color:"#ffc45a",life:.5,spread:5,up:5,size:.4,g:18})}else{c.gone=true;if(S.insane)boom(c.x,c.z)}}continue}
   for(let i=0;i<players.length;i++){
    const p=players[i],rel=c.z-p.z,before=cz-prev[i];
-   if((p.flash||p.beacon)&&rel>12&&rel<70&&Math.abs(c.tx-p.x)<2.1)yieldLane(c,c.x>=p.x?1:-1);
-   const dx=Math.abs(c.x-p.x),hit=(c.w+C.w)/2*.92;
+      const dx=Math.abs(c.x-p.x),hit=(c.w+C.w)/2*.92;
    if(Math.abs(rel)<(c.len+C.len)/2&&dx<hit&&!p.inv&&p.on[2]<=0&&p.air<(c.big&&!swim()?3:1)){
     if(C.vz&&god()&&p.v>140&&!duel()&&!online()){c.done[i]=true;const side=c.x>=p.x?1:-1;c.x=c.tx=p.x+side*(hit+.15);fling(c,side);p.shake=Math.max(p.shake,.45);p.score+=250;say("PLASMA BLAST +250");noise(.3,.2,2200);emit(c.x,1,c.z,S.chrome?10:34,{color:"#35f2ff",life:.5,spread:9,up:8,size:.55,g:14,vz:p.v*.7});continue}
     p.inv=1;p.combo=1;beep(90);c.done[i]=true;const dir=c.x>=p.x?1:-1;p.shake=1;flash=Math.max(flash,.2);
     emit((p.x+c.x)/2,.9,p.z+(rel>0?2:-1),22,{color:"#ffc45a",life:.6,spread:8,up:8,size:.4,g:20,vz:p.v*.6});noise(.4,.25,1400);
     if(S.insane||!(swim()||c.big)){c.x=c.tx=p.x+dir*(hit+.15);fling(c,dir)}else c.v+=swim()?2:8;if(S.insane){boom(c.x,c.z,true);p.score+=250;say("SMASH +250")}
-    if(god()||duel()||online()){if(!S.insane){say("Bump");p.v*=duel()?.55:.85}}else{shove(p,c,before,slow);boom(p.x,p.z,true);crash(c);return}
+    if(god()&&i===0){if(!S.insane){say("Bump");p.v*=.85}}else{shove(p,c,before,slow);boom(p.x,p.z,true);crash(c,i);return}
    }
    if(!c.done[i]&&before>0&&rel<=0){c.done[i]=true;
     if(dx<hit+(p.on[4]>0?9:1.5)){p.combo=Math.min(20,p.combo+1);p.best=Math.max(p.best,p.combo);p.ct=5;p.score+=50*p.combo;p.nos=Math.min(1,p.nos+.18);say("Near miss x"+p.combo);beep(500+p.combo*40)}}
   }
-  c.vx=(c.vx||0)+(clamp((c.tx-c.x)*1.8,-3.2,3.2)-(c.vx||0))*Math.min(1,dt*slow*3.5);c.x+=c.vx*dt*slow;
-  if(!swim()&&Math.random()<dt*.025*(S.insane?3:1)&&Math.abs(c.tx-c.x)<.05&&c.z-front0>60){const n=c.tx+(Math.random()<.5?-LANE:LANE);if(laneFree(c,n))c.tx=n}
+  c.hurry=Math.max(0,(c.hurry||0)-dt);const side=c.hurry?11:3.2;c.vx=(c.vx||0)+(clamp((c.tx-c.x)*(c.hurry?5:1.8),-side,side)-(c.vx||0))*Math.min(1,dt*slow*(c.hurry?10:3.5));c.x+=c.vx*dt*slow;
+  if(!swim()&&Math.random()<dt*.025*(S.insane?3:1)&&Math.abs(c.tx-c.x)<.05&&c.z-front0>60){const n=c.tx+(Math.random()<.5?-LANE:LANE);if(laneFree(c,n)&&!players.some(p=>(p.flash||p.beacon)&&c.z>p.z&&c.z-p.z<reach(p)&&Math.abs(n-p.x)<2.4))c.tx=n}
   if(!c.fly)for(let i=0;i<players.length;i++){const p=players[i];if(solidP(p,c))shove(p,c,cz-prev[i],slow)}
  }
  const back=Math.min(...players.map(p=>p.z)),front=Math.max(...players.map(p=>p.z));
@@ -683,7 +713,7 @@ function update(dt){
   if(p.bust>=1){if(god()){p.bust=0;p.cops.forEach((c,i)=>c.gap=50+i*10);say("Slipped away")}else{end("Busted");return}}
  }
  racers(p,dt);
- if(!duel()){const r=rec[S.mode]=rec[S.mode]||{},sc=Math.round(p.score);if(sc>(r.score||0)){r.score=sc;r.pw=usedPower}r.combo=Math.max(r.combo||0,p.best);stats.km+=p.v*dt/1000;stats.xp+=Math.max(0,p.score-p.paid);p.paid=p.score}
+ if(!duel()){const r=rec[S.mode]=rec[S.mode]||{},sc=Math.round(p.score);if(sc>(r.score||0)){r.score=sc;r.pw=usedPower}r.combo=Math.max(r.combo||0,p.best);stats.km+=p.v*dt/1000;const gained=Math.max(0,p.score-p.paid);stats.xp+=gained;stats.earned=(stats.earned||0)+gained/RATE;p.paid=p.score}
  if(online()&&p.z>=3000){const t=clock;timed();net.fin=t;sendNow();const pos=1+others().filter(o=>o.fin&&o.fin<t).length;end(`Finished P${pos} in ${t.toFixed(1)} s`);return}
  if(S.mode==="Rival race"&&p.z>=5000){const pos=1+p.rivals.filter(r=>r.z>p.z).length;timed();end(`Finished P${pos} in ${clock.toFixed(1)} s`)}
  if(S.mode==="Score rush"&&p.score>=100000){timed();end(`100,000 in ${clock.toFixed(1)} s`)}
@@ -692,15 +722,15 @@ function update(dt){
 /* crash: hit-stop, one barrel roll with parts breaking off, hard landing, slide, then fire and smoke */
 const CRASH=3,AIRTIME=1.25,ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 let debris=[],wreck={t:0,a:0,dir:1,vx:0,landed:false};
-function crash(c){
- state="crash";count=CRASH;const p=players[0],C=car(),sw=swim(),dir=c&&p.x<c.x?-1:1;
- wreck={t:0,a:0,dir,vx:dir*(calm?1:3.2),landed:false};p.v*=.55;p.sx=0;p.flip=0;p.spin=0;p.boost=p.brake=false;p.on=[0,0,0,0,0];
- flash=Math.max(flash,.35);$("msg").textContent="WRECKED";noise(.9,.4,500);
+function crash(c,who=0){
+ state="crash";count=CRASH;const p=players[who],C=car(),sw=swim(),dir=c&&p.x<c.x?-1:1;
+ wreck={t:0,a:0,dir,vx:dir*(calm?1:3.2),landed:false,who};if(online()){net.out=1;sendNow()}p.v*=.55;p.sx=0;p.flip=0;p.spin=0;p.boost=p.brake=false;p.on=[0,0,0,0,0];
+ flash=Math.max(flash,.35);$("msg").textContent=duel()?`PLAYER ${who+1} WRECKED`:"WRECKED";noise(.9,.4,500);
  emit(p.x,.9,p.z-C.len*.3,30,{color:sw?"#ffffff":"#ffe9a0",life:.7,spread:12,up:10,size:.35,g:22,vz:p.v*.7});
  debris=[];for(let k=0;k<(sw?0:S.chrome?6:15);k++){const wheel=k<2;debris.push({x:p.x+rnd(-.8,.8),y:rnd(.5,1.2),z:p.z+rnd(-1.5,1.5),vx:rnd(-7,7)+dir*2,vy:rnd(4,11),vz:p.v*rnd(.5,1.15),yaw:rnd(0,6),roll:rnd(0,6),turn:rnd(-8,8),wheel,s:wheel?.75:rnd(.14,.5),color:k%3?p.color:"#151a24"})}
 }
 function crashStep(dt){
- const p=players[0],w=wreck,C=car(),sw=swim();count-=dt;w.t+=dt;
+ const w=wreck,p=players[w.who||0],C=car(),sw=swim();count-=dt;w.t+=dt;
  const slow=calm?1:w.t<.22?.18:w.t<.75?.6:1,d=dt*slow;fxStep(d);const was=w.a;w.a+=d;
  const u=w.a/AIRTIME,b=(w.a-AIRTIME)/.4;
  p.air=u<1?4*u*(1-u)*(calm?.6:sw?1.4:2.7):b<1?Math.sin(b*Math.PI)*.4:0;
@@ -720,7 +750,7 @@ function crashStep(dt){
  if(w.landed&&w.a<AIRTIME+.5&&Math.random()<dt*30)emit(p.x,.12,p.z+1,2,{color:sw?"#ffffff":"#ffb040",life:.35,spread:3,up:3,size:.28,g:18,vz:p.v*.5});
  if(!sw&&w.t>.35){if(Math.random()<dt*(S.chrome?8:22))emit(p.x,1+p.air,p.z-C.len*.28,1,{color:"#262932",life:1.6,spread:.7,up:2.6,size:.9,grow:2.4,add:false,a:.55,vz:p.v*.8});
   if(w.landed&&Math.random()<dt*(S.chrome?7:18))emit(p.x,.9,p.z-C.len*.3,1,{color:Math.random()<.5?"#ff7a1e":"#ffc23c",life:.45,spread:.5,up:1.8,size:.75,grow:.6,vz:p.v*.9})}
- if(count<=0){count=0;end("Crashed")}
+ if(count<=0){count=0;end(duel()?`Player ${2-(w.who||0)} wins`:"Crashed")}
 }
 function timed(){const r=rec[S.mode]=rec[S.mode]||{};if(!r.time||clock<r.time){r.time=clock;r.tpw=usedPower}save()}
 
@@ -801,9 +831,9 @@ function nexora(c,color,o){
  shine=lite?0:1.1;part("pod","#0c1d36",0,1.02,-L*.07,w*.38,.5,L*.52);shine=0;
  for(const s of[-1,1]){B(dk,s*w*.38,.42,-L*.02,w*.2,.22,L*.24);B(neon,s*(w*.49),.55,-L*.01,.035,.045,L*.25,1);
   B("#e6fbff",s*w*.39,.62,-L*.487,w*.2,.035,.05,1);B("#e6fbff",s*w*.5,.55,-L*.45,.04,.15,.05,1);
-  B(dk,s*w*.5,1.2,L*.41,.06,.42,.55);if(!lite&&MAPS[S.map].night)glow("#cfefff",s*w*.39,.62,-L*.51,1.5,.6)}
+  B(dk,s*w*.5,1.2,L*.41,.06,.42,.55);if(!lite&&MAPS[mapName()].night)glow("#cfefff",s*w*.39,.62,-L*.51,1.5,.6)}
  B(dk,0,.45,L*.46,w*.48,.34,.2);for(const k of[-.18,-.06,.06,.18])B("#303a4c",k*w,.34,L*.5,.035,.24,.22);
- B(o.brake?"#ff3030":"#e0143c",0,.92,L*.503,w*1.03,o.brake?.1:.045,.04,1);if(!lite&&MAPS[S.map].night&&!tipped())B("#ff2048",0,.04-O.y,L/2+1.7,w*.85,.005,2.8,1,MAPS[S.map].rain?.16:.07);
+ B(o.brake?"#ff3030":"#e0143c",0,.92,L*.503,w*1.03,o.brake?.1:.045,.04,1);if(!lite&&MAPS[mapName()].night&&!tipped())B("#ff2048",0,.04-O.y,L/2+1.7,w*.85,.005,2.8,1,MAPS[mapName()].rain?.16:.07);
  if(!lite)for(const s of[-1,0,1])glow("#ff2048",s*w*.38,.92,L*.52,o.brake?1.5:.85,o.brake?.8:.45);
  const lift=Math.min(.22,v/400)+(o.brake&&v>20?.2:0),wy=1.4+lift,spinWas=spin;
  spin=o.brake&&v>20?-.55:0;B(color,0,wy,L*.43,w*1.08,.055,.44);B(neon,0,wy,L*.43+.23,w*1.08,.035,.035,1);spin=spinWas;
@@ -833,7 +863,7 @@ function vortex(c,color,o){
  for(const s of[-1,1]){part("nose",color,s*w*.4,.66,-L*.32,w*.24,.5,L*.34);part("body",color,s*w*.4,.76,L*.27,w*.25,.56,L*.42);part("body",color,s*w*.23,.55,L*.22,w*.16,.34,L*.5)}
  shine=lite?0:1.2;part("pod","#140a30",0,.96,-L*.09,w*.36,.46,L*.46);shine=0;
  B(dk,0,.72,L*.27,w*.3,.12,L*.36);
- for(const s of[-1,1]){B("#eefcff",s*w*.4,.64,-L*.487,w*.19,.025,.05,1);B(C2,s*w*.5,.54,-L*.44,.035,.19,.05,1);if(!lite&&MAPS[S.map].night)glow("#cfefff",s*w*.4,.64,-L*.51,1.6,.65)}
+ for(const s of[-1,1]){B("#eefcff",s*w*.4,.64,-L*.487,w*.19,.025,.05,1);B(C2,s*w*.5,.54,-L*.44,.035,.19,.05,1);if(!lite&&MAPS[mapName()].night)glow("#cfefff",s*w*.4,.64,-L*.51,1.6,.65)}
  /* light pulses running from nose to tail */
  for(const s of[-1,1]){B(A,s*(w*.525),.47,0,.025,.035,L*.66,.55);for(let k=0;k<(lite?1:3);k++){const f=(T*(.55+v/260)+k/3)%1;B("#ffffff",s*(w*.535),.47,-L*.33+f*L*.66,.03,.055,.28,1);if(!lite&&fx)glow(C2,s*(w*.55),.47,-L*.33+f*L*.66,.55,.35)}}
  const step=(T*(6+v/40)|0)%5;for(let k=0;k<5;k++){const on=k===step;for(const s of[-1,1])B(on?"#ffffff":A,s*(.06+k*.012),.8,L*(.13+k*.065),.1,.025,.08,on?1:.5)}
@@ -880,7 +910,7 @@ function vortex(c,color,o){
 function vehicle(c,color,o={}){
  if(c.vz)return vortex(c,color,o);
  if(c.nx)return nexora(c,color,o);
- const w=c.w,h=c.h,L=c.len,lift=c.lift||0,wr=lift?1.25:.72,body=h*(lift?.28:.42),y0=.26+lift,lite=S.chrome,night=MAPS[S.map].night;
+ const w=c.w,h=c.h,L=c.len,lift=c.lift||0,wr=lift?1.25:.72,body=h*(lift?.28:.42),y0=.26+lift,lite=S.chrome,night=MAPS[mapName()].night;
  shadow(w*1.12,L*1.06,.45,h);
  const rot=-(o.dist||0)/(wr*.5);
  for(const sx of[-1,1])for(const sz of[-1,1]){const X=sx*w*.47,Z=sz*L*.32;part("wheel","#101116",X,wr/2,Z,.36+lift*.4,wr,wr);if(lite)continue;const out=sx*(w*.47+.2+lift*.2);part("wheel","#aab2c4",out,wr/2,Z,.04,wr*.6,wr*.6);spin=rot;B("#2b2f3c",out+sx*.03,wr/2,Z,.02,wr*.56,.09);B("#2b2f3c",out+sx*.03,wr/2,Z,.02,.09,wr*.56);spin=0}
@@ -891,7 +921,7 @@ function vehicle(c,color,o={}){
  if(o.blink&&(clock*3|0)%2){B("#ffb000",o.blink*w*.47,y0+body*.65,L/2+.03,.2,.16,.05,1);if(!lite)glow("#ffb000",o.blink*w*.47,y0+body*.65,L/2+.1,1,.8)}
  if(!lite){B("#e9ecf2",0,y0+body*.35,L/2+.01,.55,.16,.04,.5);B("#14161f",0,y0+.07,L/2-.05,w*.94,.15,.2);for(const s of[-1,1]){B(color,s*(w*.52),y0+body+.1,cz-cl*.42,.22,.13,.18);B("#444b5e",s*.45,y0+.1,L/2+.05,.18,.12,.12);
    if(night||o.brake){glow("#ff2030",s*w*.31,y0+body*.65,L/2+.12,o.brake?1.5:.9,o.brake?.9:.6)}if(night)glow("#fff0b0",s*w*.31,y0+body*.45,-L/2-.15,1.4,.55)}
-  if(night&&!swim()&&!tipped())for(const s of[-1,1])B("#ff2030",s*w*.31,.04-O.y,L/2+1.8,.18,.005,3,1,MAPS[S.map].rain?.2:.09)}
+  if(night&&!swim()&&!tipped())for(const s of[-1,1])B("#ff2030",s*w*.31,.04-O.y,L/2+1.8,.18,.005,3,1,MAPS[mapName()].rain?.2:.09)}
  const top=y0+body+ch,K=c.kit,dk="#10141d";
  if(K==="rack"){for(const s of[-1,1])B(dk,s*w*.26,top+.14,cz,.07,.07,cl*.55);for(const z of[-.2,.2])B(dk,0,top+.16,cz+z*cl,w*.64,.05,.07)}
  if(K==="duck")B(color,0,y0+body+.1,L*.455,w*.9,.16,.22);
@@ -938,7 +968,7 @@ const bend=z=>Math.sin(z/260)*.0003+Math.sin(z/97)*.00009,hill=z=>Math.sin(z/330
 let frameDt=.016;const SU={};
 function view(p,vx,vy,vw,vh){
 
- const M=swim()?SEA:MAPS[S.map],C=car(),aspect=vw/vh,hood=S.hood&&!swim()&&state!=="crash",ck=state==="crash"&&!calm?ease(wreck.t/1.6):0;
+ const M=swim()?SEA:MAPS[mapName()],C=car(),aspect=vw/vh,hood=S.hood&&!swim()&&state!=="crash",ck=state==="crash"&&!calm&&p===players[wreck.who||0]?ease(wreck.t/1.6):0;
  const k=1-Math.exp(-frameDt*5);p.zoom=(p.zoom||0)+(((p.boost?1:0)+p.v/260)-(p.zoom||0))*k;p.cx=p.cx===null?p.x*.9:p.cx+(p.x*.9-p.cx)*(1-Math.exp(-frameDt*4.5));const F=Math.min(1/Math.tan(.52),aspect/Math.tan(.5))*(1-.15*(calm?0:Math.min(1.7,p.zoom)));
  const far=(S.chrome?130:S.hq?300:190)*(M.rain?.7:1)+(state==="play"?Math.min(S.chrome?110:260,fast()*(S.chrome?.5:1)):0),pitch=hood?.02:state==="menu"||state==="over"?.16:.095+.09*ck;
  gl.viewport(vx*dpr,vy*dpr,vw*dpr,vh*dpr);gl.scissor(vx*dpr,vy*dpr,vw*dpr,vh*dpr);gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -968,12 +998,15 @@ function view(p,vx,vy,vw,vh){
  if(online()&&!show)for(const o of others()){const rel=o.z-p.z;if(rel>far||!seen(o.x,rel))continue;alphaMul=Math.abs(rel)<6&&Math.abs(o.x-p.x)<2.5?.4:.85;at(o.x,-rel);swim()?swimmer({z:o.z,color:o.color}):vehicle(CARS[o.car],o.color,{dist:o.z});glow(o.color,0,3,0,1.4,.9);alphaMul=1}
  for(const r of show?[]:players[0].rivals){const rel=r.z-p.z;if(rel>far||!seen(r.x,rel))continue;at(r.x,-rel);vehicle(CARS[2],r.color,{dist:r.z})}
  for(const c of show?[]:players[0].cops){if(c.gap<28&&seen(c.x,-c.gap)){at(c.x,c.gap);vehicle(CARS[1],"#f4f4f4",{cop:1,siren:1,dist:p.z})}}
- (show?[p]:players).forEach(q=>{const rel=q.z-p.z;if(q===p&&hood&&!show)return;const bob=swim()?Math.sin(clock*5)*.06:Math.sin(q.z*1.7)*.008*Math.min(1,q.v/30);at(q.x,-rel,show?performance.now()/(calm?1e9:1800)+.6:-q.yaw-q.spin,show?0:q.air+bob*(state==="crash"?0:1),show?0:q.lean+q.flip);alphaMul=q.on[2]>0?.4:1;swim()?swimmer(q):vehicle(C,q.color,{speed:q.v,hot:S.brakes&&q.brake&&q.v>8,dist:q.z,brake:q.brake,boost:q.boost,siren:q.beacon,show,sonic:q.sonic});alphaMul=1;if(q.on[4]>0){at(q.x,-rel,clock*4,q.air);for(const k of[-1,1])B("#ff5fd2",k*2.4,1,0,.25,.25,.25,1)}if(q.on[3]>0){const r=(ABIL[3].t-q.on[3])*60;at(q.x,-rel-r);B("#ffb13d",0,.2,0,16,.15,1.2,1,.7)}});
+ (show?[p]:players).forEach(q=>{const rel=q.z-p.z;if(q===p&&hood&&!show)return;const bob=swim()?Math.sin(clock*5)*.06:Math.sin(q.z*1.7)*.008*Math.min(1,q.v/30);at(q.x,-rel,show?performance.now()/(calm?1e9:1800)+.6:-q.yaw-q.spin,show?0:q.air+bob*(state==="crash"?0:1),show?0:q.lean+q.flip);alphaMul=q.on[2]>0?.4:1;swim()?swimmer(q):vehicle(C,q.color,{speed:q.v,hot:fitted("brakes")&&q.brake&&q.v>8,dist:q.z,brake:q.brake,boost:q.boost,siren:q.beacon,show,sonic:q.sonic});alphaMul=1;if(q.on[4]>0){at(q.x,-rel,clock*4,q.air);for(const k of[-1,1])B("#ff5fd2",k*2.4,1,0,.25,.25,.25,1)}if(q.on[3]>0){const r=(ABIL[3].t-q.on[3])*60;at(q.x,-rel-r);B("#ffb13d",0,.2,0,16,.15,1.2,1,.7)}});
  for(const q of show?[]:debris){const rel=q.z-p.z;if(rel<-6||rel>far)continue;at(q.x,-rel,q.yaw,q.y-.7,0);O.y=q.y-.7;O.roll=q.roll;if(q.wheel)part("wheel","#0c0e14",0,.7,0,.4,q.s,q.s);else B(q.color,0,.7,0,q.s*1.6,q.s*.22,q.s)}
  for(const r of ramps){const rel=r.z-p.z;if(rel<-15||rel>far)continue;at(r.x,-rel);for(let k=0;k<5;k++){B(k%2?"#ffc531":"#15161c",0,.1+k*.14,2-k*.9,3,.2+k*.04,.9,.2)}for(const s of[-1,1])glow("#ffc531",s*1.6,1,-1.6,1.6,.9)}
  for(const m of meteors){const rel=m.z-p.z;if(rel<-10||rel>far)continue;at(m.x,-rel,clock*5,m.y,clock*3);B("#4a2418",0,0,0,1.8,1.8,1.8);glow("#ff7a2e",0,0,0,8,.8);at(m.x,-rel);B("#ff4020",0,.05,0,5,.01,5,1,.25+.2*Math.sin(clock*18))}
  for(const q of parts){const rel=q.z-p.z;if(rel<-5||rel>far)continue;at(0,0);glow(q.color,q.x,q.y,-rel,q.size,q.a*Math.min(1,q.life/q.max*1.5),q.add)}
  if(hood&&!show){at(p.x,0,0,p.air);B(p.color,0,y(C)-.65,-C.len*.36,C.w,.2,C.len*.32);if(p.boost)B("#38d6ff",0,y(C)-.5,-C.len*.5,.3,.05,.2,1)}
+ if(!show&&state!=="crash"&&!swim())for(const q of players){const rel=q.z-p.z,t=performance.now();
+  if(q.flash){const on=calm||(t/120|0)%2;at(q.x,-rel,0,q.air);if(on){for(const s of[-1,1]){B("#ffffff",s*C.w*.34,.66,-C.len/2-.06,.34,.14,.08,1);B("#fff6c8",s*C.w*.34,.07,-C.len/2-17,.7,.012,30,1,.5);glow("#fff2b0",s*C.w*.55,.8,-C.len/2,3.2,.9);glow("#ffffff",s*C.w*.6,1,C.len*.2,1.4,.7)}B("#fff2b8",0,.045,-C.len/2-20,3.4,.01,36,1,.22)}}
+  if(q.beacon){const f=calm?0:(t/150|0)%2,col=f?"#3d7bff":"#ff2d42";at(q.x,-rel,0,q.air);B(col,0,y(C)+.12,0,.9,.16,.3,1);glow(col,0,y(C)+.2,0,5.5,.85);for(const s of[-1,1])glow(s>0===!!f?"#3d7bff":"#ff2d42",s*C.w*.8,.5,0,3.4,.75);B(col,0,.05,-6,4.2,.01,15,1,.28)}}
  if((M.night||p.flash)&&state!=="crash"&&!show){const on=!p.flash||(performance.now()/110|0)%2;if(on){at(p.x,0,-p.yaw);for(let k=0;k<5;k++)B("#fff2b8",0,.05+k*.002,-C.len/2-3-k*3.2,2+k*1.3,.01,6,1,p.flash?.2:.06)}}
  if(M.rain&&!S.chrome){for(let k=0;k<(S.hq?130:50);k++){at((hash(k)-.5)*30+cam[0],-hash(k+7)*50+4,0,(hash(k+3)*12-clock*18)%12+12);B("#b8d4f0",0,0,0,.025,.7,.025,1,.5)}}
  flush();
@@ -999,7 +1032,7 @@ function dial(kmh,gear,rpm){
  put("spd",String(Math.round(kmh)));$("spd").classList.toggle("k4",kmh>=999.5);put("gearn",swim()?"–":kmh<1?"N":String(gear));put("rpm",rpm.toFixed(1));put("unit",swim()?"km/h swim":"km/h");
  const n=Math.round(rpm/7*24);if(n!==segN){segN=n;segs.forEach((e,i)=>e.classList.toggle("l",i<n))}
  const p=players[0];fill("nosfill",p.nos);put("nostxt",endless()?"∞":Math.round(p.nos*100)+"%");
- for(const[row,id,tx,on,t,cd,key]of[["flrow","flfill","fltxt",S.beams,p.flash,p.fcd,"L"],["bcrow","bcfill","bctxt",S.beacon,p.beacon,p.bcd,"B"]]){$(row).hidden=!on||swim();fill(id,t>0?t/15:cd>0?1-cd/60:1);put(tx,t>0?Math.ceil(t)+" s":cd>0?"wait "+Math.ceil(cd):"ready · "+key)}
+ for(const[row,id,tx,on,t,cd,key]of[["flrow","flfill","fltxt",fitted("beams"),p.flash,p.fcd,"L"],["bcrow","bcfill","bctxt",fitted("beacon"),p.beacon,p.bcd,"B"]]){$(row).hidden=!on||swim();fill(id,t>0?t/15:cd>0?1-cd/60:1);put(tx,t>0?Math.ceil(t)+" s":cd>0?"wait "+Math.ceil(cd):"ready · "+key)}
 }
 const put=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
 function hud(){
@@ -1008,7 +1041,7 @@ function hud(){
  for(const id of["d1","d2","split"])$(id).hidden=!two;
  if(two)players.forEach((q,i)=>put("d"+(i+1),`P${i+1} · ${Math.round(q.v*3.6)} km/h · ${Math.max(0,3000-q.z)|0} m left`));
  $("abil").hidden=!boss||state!=="play";abBtns.forEach((b,k)=>{const t=p.on[k]>0?`active ${p.on[k].toFixed(1)}`:p.cd[k]>0?`wait ${Math.ceil(p.cd[k])}`:document.body.classList.contains("touch")?"ready":`key ${k+1}`,s=b.lastChild;if(s.textContent!==t){s.textContent=t;b.classList.toggle("on",p.on[k]>0)}});
- put("score",fmt(p.score));put("combo","x"+p.combo);put("ballabel",boss?"Balance":"Level");put("bal",boss?"€∞":String(level()));dial(kmh,gr,rpm);
+ put("score",fmt(p.score));put("combo","x"+p.combo);put("ballabel","Balance");put("bal",boss?"€∞":"€"+fmt(money()));dial(kmh,gr,rpm);
  
  put("best",fmt((rec[S.mode]||{}).score||0));
  const km=(p.z/1000).toFixed(2)+" km";
@@ -1049,7 +1082,7 @@ function endRun(){if(state!=="menu"){state="menu";reset();screen="settings";$("r
 /* second code: unlocks only the Vortex Zero, never any owner power */
 const CAR_HASH="9a5d264d08ffcddd275345a454db465cd4173896a5fa228bc24b9ae5a23ab300";
 function setVip(on){vip=on;$("vzin").hidden=on;$("vzout").hidden=!on;if(!on&&!boss)endRun();menu()}
-async function unlockCar(){if(await matches($("vcode").value,CAR_HASH)){try{localStorage.gr_vz=tidy($("vcode").value)}catch(e){}$("vcode").value="";setVip(true);S.car=9;save();menu();put("vzmsg","Unlocked. Vortex Zero is selected.")}else put("vzmsg","That car code is not right.")}
+async function unlockCar(){if(await matches($("vcode").value,CAR_HASH)){try{localStorage.gr_vz=tidy($("vcode").value)}catch(e){}$("vcode").value="";setVip(true);S.car=9;save();menu();put("vzmsg","Unlocked. Vortex Zero is selected in your Garage.")}else put("vzmsg","That code is not right.")}
 $("vzunlock").onclick=unlockCar;$("vcode").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")unlockCar()});
 $("vzlock").onclick=()=>{try{localStorage.removeItem("gr_vz")}catch(e){}put("vzmsg","Removed.");setVip(false)};
 /* if a code is locked in another tab, lock this one too */
