@@ -60,6 +60,7 @@ details{width:100%}summary{display:inline-block;cursor:pointer;list-style:none;b
 .card i{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;font:italic 11px "Sora",system-ui,sans-serif;color:#cfdce8}.card i span{height:4px;border-radius:4px;background:#ffffff1c}.card i span s{display:block;height:100%;border-radius:4px;background:currentColor}
 .tag{align-self:flex-start;border:1px solid var(--line);border-radius:4px;padding:2px 8px;font:700 10px var(--disp);letter-spacing:.14em;margin-top:4px}.on .tag{background:var(--a);color:#07120a;border-color:var(--a)}
 .sw{width:34px;height:34px;padding:0;border:3px solid transparent;border-radius:50%}.sw.on{border-color:#fff}
+.ownertag{font:700 10px var(--disp);font-style:normal;letter-spacing:.14em;white-space:nowrap;border-radius:99px;padding:3px 10px;background:linear-gradient(100deg,#ffe58a,#ffb21f);color:#1b1200;text-shadow:none}#role.boss{background:linear-gradient(100deg,#ffe58a,#ffb21f)!important;color:#1b1200!important}
 #role{font:700 10px var(--disp);letter-spacing:.16em;border:1px solid var(--line);border-radius:99px;padding:3px 10px}#role.boss{background:var(--grad);color:#07120a;border:0}
 #me{font:700 17px var(--disp)}
 .stats{display:flex;flex-wrap:wrap;gap:28px}.stats div{display:flex;flex-direction:column}.stats b{font:700 40px var(--disp);font-variant-numeric:tabular-nums}
@@ -229,7 +230,7 @@ function buy(k,name){
  if(asking!==k){asking=k;shopNote=`Tap ${name} again to buy it for €${fmt(PRICE[k])}.`;return false}
  stats.own=[...owns(),k];asking="";shopNote=`You bought ${name}.`;beep(880);return true}
 const tag=(k,mine)=>`<span class="tag">${has(k)?mine:asking===k?"TAP AGAIN TO BUY":"BUY €"+fmt(PRICE[k])}</span>`;
-const cleanName=v=>typeof v==="string"?[...v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/\s+/g," ").trim()].slice(0,16).join("").trim():"";
+const cleanName=v=>typeof v==="string"?[...v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/o\W*w\W*n\W*e\W*r|♛|👑/gi,"").replace(/\s+/g," ").trim()].slice(0,16).join("").trim():"";
 function showName(){put("me",cleanName(S.name)||(window.claude?me&&me.name||"Player":boss?"Andrei GG":"Guest"));if(document.activeElement!==$("pname"))$("pname").value=cleanName(S.name)}
 function changeName(){S.name=cleanName($("pname").value);$("pname").value=S.name;$("pname").blur();save();showName();sendNow();if(typeof publishScore==="function")publishScore();put("namemsg",S.name?"Name changed to "+S.name+".":"Name reset.")}
 $("setname").onclick=changeName;$("pname").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")changeName()});
@@ -328,15 +329,16 @@ function others(){
   const d=q.presence,z=finite(d.z,0,3100),x=finite(d.x,-7,7),v=finite(d.v,0,600);let g=net.ghost.get(q.peer);
   if(!g||g.src!==d){const old=g;g={src:d,t:now,z0:z,z:old&&Math.abs(old.z-z)<60?old.z:z,x:old?old.x:x,last:now};net.ghost.set(q.peer,g)}
   const k=1-Math.exp(-(now-g.last)/90);g.last=now;const target=Math.min(3100,g.z0+(d.fin?0:v*Math.min(.4,(now-g.t)/1000)));g.z+=(target-g.z)*k;g.x+=(x-g.x)*k;
-  return{peer:q.peer,z:g.z,x:g.x,color:PAINTS[finite(d.paint,0,7)|0],car:finite(d.car,0,9)|0,fin:finite(d.fin,0,1e5)}})}
+  return{peer:q.peer,z:g.z,x:g.x,color:PAINTS[finite(d.paint,0,7)|0],car:finite(d.car,0,9)|0,owner:isOwnerPeer(q),fin:finite(d.fin,0,1e5)}})}
 const leader=()=>peersNow().slice().sort((a,b)=>finite(a.presence.t,0,9e15)-finite(b.presence.t,0,9e15)||(a.peer<b.peer?-1:1))[0];
 function sendNow(){
  if(!net.room)return;const p=players[0];
- const d={gr:1,t:net.joined,paint:S.paint,car:carIx(),name:cleanName(S.name),race:net.race,out:net.out||0,go:net.go||0,x:+p.x.toFixed(2),z:+p.z.toFixed(1),v:online()&&state==="play"&&count<=0?+p.v.toFixed(1):0,fin:+net.fin.toFixed(2)};
+ const d={gr:1,t:net.joined,paint:S.paint,car:carIx(),name:cleanName(S.name),own:boss&&net.proof&&net.proof.code===net.code?net.proof.own:0,race:net.race,out:net.out||0,go:net.go||0,x:+p.x.toFixed(2),z:+p.z.toFixed(1),v:online()&&state==="play"&&count<=0?+p.v.toFixed(1):0,fin:+net.fin.toFixed(2)};
  net.room.presence(d).catch(()=>{});
 }
 function netTick(t){
  if(!net.room)return;
+ stamp();
  if(t-net.sent>(online()&&state==="play"?66:600)){net.sent=t;sendNow();renderRoom()}
  const l=leader();if(!l)return;const go=finite(l.presence.go,0,9e15);
  if(go&&go!==net.seen){net.seen=go;if(l.sameTab||performance.now()-net.joinedAt>2500)beginRace(go)}
@@ -349,8 +351,8 @@ function renderRoom(){
  for(const id of["create","join"])$(id).disabled=!rooms||net.busy;
  put("netstat",net.msg||(!rooms?"Online racing is not available in this view.":on?(leader()&&leader().sameTab?"Share the code. Press Start race when everyone is listed.":"Waiting for the host to start the race."):"Create a room and send the code to a friend who has this game open, or enter theirs. Up to 4 players."));
  if(!on)return;put("roomcode",net.code);const l=leader();$("go").disabled=!(l&&l.sameTab);
- const list=peersNow(),sig=JSON.stringify(list.map(q=>[q.peer,q.by,q.presence.paint,q.presence.name,q.presence.race===net.race&&q.presence.fin,q.presence.out,net.names[q.by],l&&q.peer===l.peer]));if(sig===net.sig)return;net.sig=sig;
- $("racers").replaceChildren(...list.map((q,i)=>{const li=document.createElement("li"),c=document.createElement("b"),w=document.createElement("span"),v=document.createElement("small");c.textContent="●";c.style.color=PAINTS[finite(q.presence.paint,0,7)|0];w.textContent=(cleanName(q.presence.name)||net.names[q.by]||"Racer "+(i+1))+(q.sameTab?" (you)":"");v.textContent=q.presence.race===net.race&&q.presence.fin>0?finite(q.presence.fin,0,1e5).toFixed(1)+" s":q.presence.race===net.race&&net.race&&q.presence.out?"wrecked":l&&q.peer===l.peer?"host":"";li.append(c,w,v);return li}));
+ const list=peersNow(),sig=JSON.stringify(list.map(q=>[q.peer,q.by,q.presence.paint,q.presence.name,q.presence.race===net.race&&q.presence.fin,q.presence.out,isOwnerPeer(q),net.names[q.by],l&&q.peer===l.peer]));if(sig===net.sig)return;net.sig=sig;
+ $("racers").replaceChildren(...list.map((q,i)=>{const li=document.createElement("li"),c=document.createElement("b"),w=document.createElement("span"),v=document.createElement("small");c.textContent="●";c.style.color=PAINTS[finite(q.presence.paint,0,7)|0];w.textContent=(cleanName(q.presence.name)||net.names[q.by]||"Racer "+(i+1))+(q.sameTab?" (you)":"");v.textContent=q.presence.race===net.race&&q.presence.fin>0?finite(q.presence.fin,0,1e5).toFixed(1)+" s":q.presence.race===net.race&&net.race&&q.presence.out?"wrecked":l&&q.peer===l.peer?"host":"";li.append(c,w);if(isOwnerPeer(q)){const b=document.createElement("em");b.className="ownertag";b.textContent="♛ OWNER";li.append(b)}li.append(v);return li}));
  const need=list.map(q=>q.by).filter(b=>b&&!(b in net.names));if(need.length&&userApi){need.forEach(b=>net.names[b]="");userApi.profiles(need).then(ps=>{for(const b of need)net.names[b]=(ps[b]||{}).name||"";net.sig=""})}
 }
 async function enter(code,host=false){
@@ -367,7 +369,7 @@ $("go").onclick=()=>{net.go=Date.now();sendNow()};
 $("copy").onclick=()=>{const fail=()=>{const r=document.createRange();r.selectNodeContents($("roomcode"));getSelection().removeAllRanges();getSelection().addRange(r)};try{navigator.clipboard.writeText(net.code).then(()=>$("copy").textContent="Copied",fail)}catch(e){fail()}};
 $("leave").onclick=()=>{if(net.room)net.room.leave().catch(()=>{});net.room=null;net.msg="";if(online()){S.mode="Free roam";fresh();menu()}renderRoom()};
 
-function role(label){put("role",label);$("role").classList.toggle("boss",boss);put("tag",boss?"Owner powers active: abilities and cheats are yours.":"Shave past traffic to build your combo.")}
+function role(label){put("role",label==="OWNER"?"♛ OWNER":label);$("role").classList.toggle("boss",boss);put("tag",boss?"Owner powers active: abilities and cheats are yours.":"Shave past traffic to build your combo.")}
 async function connect(){
  if(!window.claude||!claude.use){rooms=p2pRooms;boardState="The shared leaderboard is not available in this view.";renderBoard();renderRoom();return}
  claude.use("user").then(async u=>{userApi=u;if(!u)return;const m=await u.me();me=m;boss=m.isOwner===true;role(boss?"OWNER":"PLAYER");menu();renderBoard()});
@@ -941,7 +943,7 @@ function boat(c){B("#dff6ff",0,.05,1.5,c.w*1.4,.06,c.len*1.5,.4,.45);B(c.color,0
 function swimmer(p){const t=p.z*2.2;B("#dff6ff",0,.04,.9,1.3,.05,2.6,.4,.4);B(p.color,0,.2,.15,.62,.3,1.1);B("#e8b08a",0,.4,-.62,.38,.36,.38);B(p.color,0,.6,-.62,.4,.12,.4);for(const s of[-1,1]){const a=Math.sin(t+(s>0?3.14:0));B("#e8b08a",s*.52,.2+Math.max(0,a)*.45,-.2+Math.cos(t+(s>0?3.14:0))*.6,.16,.16,.7);B("#ffffff",s*.18,.1+Math.abs(a)*.1,1+a*.1,.16,.14,.6,.3,.8)}}
 const hash=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)};
 const FONT={A:"010101111101101",B:"110101110101110",C:"111100100100111",D:"110101101101110",E:"111100110100111",G:"111100101101111",H:"101101111101101",I:"111010010010111",K:"101101110101101",L:"100100100100111",M:"101111111101101",N:"101111111111101",O:"111101101101111",P:"111101111100100",R:"110101110101101",S:"111100111001111",T:"111010010010010",U:"101101101101111",W:"101101111111101",Y:"101101010010010"};
-function word(t,x,y,z,px,color){let cx=x-(t.length*4-1)*px/2;for(const ch of t){const f=FONT[ch];if(f)for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(f[r*3+c]==="1")B(color,cx+(c+.5)*px,y+(2-r)*px,z,px,px,.04,1);cx+=4*px}}
+function word(t,x,y,z,px,color,wide){const glyph=ch=>wide&&ch==="W"?"1000110001101011010101010":FONT[ch],width=ch=>(glyph(ch)||"").length/5||3;let cx=x-([...t].reduce((n,ch)=>n+width(ch)+1,0)-1)*px/2;for(const ch of t){const f=glyph(ch),n=width(ch);if(f)for(let r=0;r<5;r++)for(let c=0;c<n;c++)if(f[r*n+c]==="1")B(color,cx+(c+.5)*px,y+(2-r)*px,z,px,px,.04,1);cx+=(n+1)*px}}
 const SIGNS=[["NORTH","MARINA"],["OLD TOWN","AIRPORT"],["DOCKS","STADIUM"]],NEON=["NOODLES","ARCADE","GG MOTORS","HOTEL","DINER"];
 function highway(p,far,seen){
  for(let i=Math.ceil((p.z-10)/210);i*210<p.z+far;i++){const z=-(i*210+60-p.z);at(0,z);for(const s of[-1,1])B("#2b3040",s*9,3.6,0,.45,7.2,.45);B("#2b3040",0,7.2,0,18.4,.45,.5);const g=SIGNS[((i%3)+3)%3];for(const[k,s]of[[0,-1],[1,1]]){B("#e8f0ea",s*4,6,.05,6.6,2.1,.1,.6);B("#12663f",s*4,6,.12,6.35,1.86,.08,.55);if(!S.chrome)word(g[k],s*4,6,.19,.2,"#f4fff8");else B("#f4fff8",s*4,6,.19,4,.35,.04,1)}}
@@ -995,7 +997,7 @@ function view(p,vx,vy,vw,vh){
  const sb=Math.floor(p.z/18),step=S.chrome?3:S.hq?1:2;
  for(let i=sb-1;i<sb+far/18;i++){if(((i%step)+step)%step)continue;for(const s of[-1,1])scenery(M,i,s,-(i*18-p.z))}
  for(const c of traffic){const rel=c.z-p.z;if(rel>far||show&&rel<45||!seen(c.x,rel,c.len))continue;const f=c.fly;at(c.x,-rel,f?f.yaw:clamp((c.x-c.tx)*.05,-.15,.15),f?f.y:swim()?Math.sin(clock*3+c.len*c.z*.1)*.08:0,f?f.roll:0);swim()?boat(c):c.big?truck(c):vehicle(c,c.color,{dist:c.z,blink:!f&&Math.abs(c.tx-c.x)>.1?Math.sign(c.tx-c.x):0})}
- if(online()&&!show)for(const o of others()){const rel=o.z-p.z;if(rel>far||!seen(o.x,rel))continue;alphaMul=Math.abs(rel)<6&&Math.abs(o.x-p.x)<2.5?.4:.85;at(o.x,-rel);swim()?swimmer({z:o.z,color:o.color}):vehicle(CARS[o.car],o.color,{dist:o.z});glow(o.color,0,3,0,1.4,.9);alphaMul=1}
+ if(online()&&!show)for(const o of others()){const rel=o.z-p.z;if(rel>far||!seen(o.x,rel))continue;alphaMul=Math.abs(rel)<6&&Math.abs(o.x-p.x)<2.5?.4:.85;at(o.x,-rel);swim()?swimmer({z:o.z,color:o.color}):vehicle(CARS[o.car],o.color,{dist:o.z});glow(o.color,0,3,0,1.4,.9);alphaMul=1;if(o.owner){at(o.x,-rel);const hi=CARS[o.car].h+1.9;B("#171204",0,hi,-.06,3.05,.8,.04,1,.75);word("OWNER",0,hi,0,.13,"#ffd23d",true);glow("#ffd23d",0,hi+.7,0,1.8,.9)}}
  for(const r of show?[]:players[0].rivals){const rel=r.z-p.z;if(rel>far||!seen(r.x,rel))continue;at(r.x,-rel);vehicle(CARS[2],r.color,{dist:r.z})}
  for(const c of show?[]:players[0].cops){if(c.gap<28&&seen(c.x,-c.gap)){at(c.x,c.gap);vehicle(CARS[1],"#f4f4f4",{cop:1,siren:1,dist:p.z})}}
  (show?[p]:players).forEach(q=>{const rel=q.z-p.z;if(q===p&&hood&&!show)return;const bob=swim()?Math.sin(clock*5)*.06:Math.sin(q.z*1.7)*.008*Math.min(1,q.v/30);at(q.x,-rel,show?performance.now()/(calm?1e9:1800)+.6:-q.yaw-q.spin,show?0:q.air+bob*(state==="crash"?0:1),show?0:q.lean+q.flip);alphaMul=q.on[2]>0?.4:1;swim()?swimmer(q):vehicle(C,q.color,{speed:q.v,hot:fitted("brakes")&&q.brake&&q.v>8,dist:q.z,brake:q.brake,boost:q.boost,siren:q.beacon,show,sonic:q.sonic});alphaMul=1;if(q.on[4]>0){at(q.x,-rel,clock*4,q.air);for(const k of[-1,1])B("#ff5fd2",k*2.4,1,0,.25,.25,.25,1)}if(q.on[3]>0){const r=(ABIL[3].t-q.on[3])*60;at(q.x,-rel-r);B("#ffb13d",0,.2,0,16,.15,1.2,1,.7)}});
@@ -1048,7 +1050,7 @@ function hud(){
  const info=S.mode==="Police chase"?`Police: ${p.cops.length} · nearest ${Math.round(Math.min(...p.cops.map(c=>c.gap)))} m${p.bust>.05?` · arrest ${Math.round(p.bust*100)}%`:""}`:S.mode==="Rival race"?`P${1+p.rivals.filter(r=>r.z>p.z).length} of 4 · ${(Math.max(0,5000-p.z)/1000).toFixed(2)} km left`:online()?`P${1+others().filter(o=>o.z>p.z).length} of ${others().length+1} · ${(Math.max(0,3000-p.z)/1000).toFixed(2)} km left`:S.mode==="Score rush"?`Goal 100,000 · ${clock.toFixed(1)} s`:km;put("info",info);
  const live=state==="play"||state==="crash";touchHud(live,p);for(const id of["tl","dash"])$(id).hidden=!live;if(state==="crash")$("dash").hidden=true;const home=screen==="home"||screen==="over";$("tr").hidden=!live&&!home;$("snd").hidden=!live&&!home;if(!live)for(const id of["d1","d2","split"])$(id).hidden=true;$("map").hidden=!showMap||two||!live;mc.clearRect(0,0,80,150);
  const dot=(x,z,c)=>{mc.fillStyle=c;mc.fillRect(40+x*6.2-3,130-z*.8-5,6,10)};
- for(const c of traffic)dot(c.x,c.z-p.z,"#98a0c4");for(const r of p.rivals)dot(r.x,r.z-p.z,r.color);if(online())for(const o of others())dot(o.x,o.z-p.z,o.color);for(const c of p.cops)dot(c.x,-Math.min(c.gap,32),"#3d7bff");dot(p.x,0,"#ffc531");
+ for(const c of traffic)dot(c.x,c.z-p.z,"#98a0c4");for(const r of p.rivals)dot(r.x,r.z-p.z,r.color);if(online())for(const o of others())dot(o.x,o.z-p.z,o.owner?"#ffd23d":o.color);for(const c of p.cops)dot(c.x,-Math.min(c.gap,32),"#3d7bff");dot(p.x,0,"#ffc531");
  if(gain){const on=state==="play"&&S.sound;gain.gain.value=on&&!swim()?.035:0;osc.frequency.value=35+rpm*22+(p.boost?40:0);sg.gain.value=on&&(p.cops.some(c=>c.gap<60)||p.beacon)?.02:0;siren.frequency.value=(performance.now()/450|0)%2?720:960}
 }
 let last=performance.now(),frame=0;
@@ -1075,10 +1077,26 @@ const tidy=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,"");
 async function matches(v,hash){try{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(tidy(v)));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")===hash}catch(e){return false}}
 const isOwnerCode=v=>matches(v,OWNER_HASH);
 function setOwner(on){
- boss=on;$("ownin").hidden=on;$("ownout").hidden=!on;$("vzbox").hidden=on;role(on?"OWNER":"PLAYER");
+ boss=on;if(!on){ownerKey=null;net.proof=null}net.sig="";$("ownin").hidden=on;$("ownout").hidden=!on;$("vzbox").hidden=on;role(on?"OWNER":"PLAYER");
  if(!on)endRun();menu()}
 /* locking in the middle of a run ends that run, so nothing carries over */
 function endRun(){if(state!=="menu"){state="menu";reset();screen="settings";$("resume").hidden=true}}
+/* owner tag: other players check a signature that only a device unlocked with the owner code can make */
+const TAG_PUB="BF+TMD3rQpqMBI30kFiz0iv3si3rLwI74PUAkh6GJHS4ix0Kn0qT4CD+OUUBD6u4ql9ekJ1reF4PB9D9pAxB/ds=",TAG_SALT="WJlho3Vc9hiYTpHHKFvgOg==",TAG_IV="uTpeLkJRJd48xd1f",TAG_KEY="Cep2i1+pBnTr4i4JiBwBU5fwotw44C/jzCgAfL2Q7Ex0RvVnMQ/vtpRfC8rrJYT9IbJoxUvo3f5/vT+GalnWEjUMwgjCDziOJvdx8OGPM7uF2sdfIHo/GXl5DpupaksNPqg9Bn7nv8SCi8sSFhO49KOsrSUcBSE721EiecujaTE9j87zmqsHBuYzlfkYbdOIR9nw00U/c0WJmQ==";
+const bytes=v=>Uint8Array.from(atob(v),c=>c.charCodeAt(0)),EC={name:"ECDSA",hash:"SHA-256"},CURVE={name:"ECDSA",namedCurve:"P-256"};
+let ownerKey=null,stamping=false,tagPub=null;const seenTags=new Map();
+async function loadOwnerKey(v){try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(tidy(v)),"PBKDF2",false,["deriveKey"]),aes=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(TAG_SALT),iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]),raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(TAG_IV)},aes,bytes(TAG_KEY));ownerKey=await crypto.subtle.importKey("pkcs8",raw,CURVE,false,["sign"])}catch(e){ownerKey=null}}
+/* the signature names this room and this player, so nobody else can reuse it */
+const tagText=(room,id,t)=>new TextEncoder().encode(["rr-owner",room,id,t].join("|"));
+const myId=()=>{const q=peersNow().find(q=>q.sameTab);return q&&q.peer};
+async function stamp(){
+ const room=net.room,code=net.code,id=myId();if(!boss||!ownerKey||!room||!id||stamping||net.proof&&net.proof.code===code&&net.proof.id===id)return;
+ stamping=true;try{const t=Date.now(),s=await crypto.subtle.sign(EC,ownerKey,tagText(code,id,t));if(boss&&net.room===room){net.proof={code,id,own:[t,btoa(String.fromCharCode(...new Uint8Array(s)))]};sendNow();net.sig="";renderRoom()}}catch(e){}stamping=false}
+function isOwnerPeer(q){
+ const own=q.presence&&q.presence.own;if(!Array.isArray(own)||typeof own[1]!=="string"||own[1].length!==88||!Number.isFinite(own[0])||Math.abs(Date.now()-own[0])>864e5)return false;
+ const key=[net.code,q.peer,own[0],own[1]].join("|");
+ if(!seenTags.has(key)){if(seenTags.size>50)seenTags.clear();seenTags.set(key,false);(async()=>{try{tagPub=tagPub||await crypto.subtle.importKey("raw",bytes(TAG_PUB),CURVE,false,["verify"]);if(await crypto.subtle.verify(EC,tagPub,bytes(own[1]),tagText(net.code,q.peer,own[0]))){seenTags.set(key,true);net.sig="";renderRoom()}}catch(e){}})()}
+ return seenTags.get(key)}
 /* second code: unlocks only the Vortex Zero, never any owner power */
 const CAR_HASH="9a5d264d08ffcddd275345a454db465cd4173896a5fa228bc24b9ae5a23ab300";
 function setVip(on){vip=on;$("vzin").hidden=on;$("vzout").hidden=!on;if(!on&&!boss)endRun();menu()}
@@ -1087,7 +1105,7 @@ $("vzunlock").onclick=unlockCar;$("vcode").addEventListener("keydown",e=>{e.stop
 $("vzlock").onclick=()=>{try{localStorage.removeItem("gr_vz")}catch(e){}put("vzmsg","Removed.");setVip(false)};
 /* if a code is locked in another tab, lock this one too */
 addEventListener("storage",e=>{if((e.key==="gr_owner"||e.key===null)&&!e.newValue&&boss)setOwner(false);if((e.key==="gr_vz"||e.key===null)&&!e.newValue&&vip)setVip(false)});
-async function unlock(){const v=$("ocode").value;if(await isOwnerCode(v)){try{localStorage.gr_owner=tidy(v)}catch(e){}$("ocode").value="";put("ownmsg","Unlocked.");setOwner(true)}else put("ownmsg","That code is not right.")}
+async function unlock(){const v=$("ocode").value;if(await isOwnerCode(v)){try{localStorage.gr_owner=tidy(v)}catch(e){}$("ocode").value="";await loadOwnerKey(v);put("ownmsg","Unlocked.");setOwner(true)}else put("ownmsg","That code is not right.")}
 $("unlock").onclick=unlock;$("ocode").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")unlock()});
 $("lock").onclick=()=>{try{localStorage.removeItem("gr_owner")}catch(e){}put("ownmsg","Locked.");setOwner(false)};
 /* full screen button: hidden when the browser cannot do it or the installed app already fills the screen */
@@ -1095,7 +1113,7 @@ const fsSync=()=>{$("fsbtn").hidden=!document.documentElement.requestFullscreen|
 $("fsbtn").onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:"hide"})).catch(()=>{})};
 document.addEventListener("fullscreenchange",()=>{fsSync();size()});fsSync();
 reset();menu();size();hud();renderBoard();renderRoom();connect();requestAnimationFrame(loop);
-(async()=>{let v="",c="";try{v=localStorage.gr_owner||"";c=localStorage.gr_vz||""}catch(e){}if(c&&await matches(c,CAR_HASH))setVip(true);if(v&&await isOwnerCode(v))setOwner(true)})();
+(async()=>{let v="",c="";try{v=localStorage.gr_owner||"";c=localStorage.gr_vz||""}catch(e){}if(c&&await matches(c,CAR_HASH))setVip(true);if(v&&await isOwnerCode(v)){await loadOwnerKey(v);setOwner(true)}})();
 idb("readonly",st=>st.getAll()).then(l=>{songs=l||[];if(screen==="settings")menu()}).catch(()=>{});
 })();
 </script>
