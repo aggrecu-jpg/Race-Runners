@@ -135,12 +135,12 @@ body #dash #spd.k4{font-size:25px!important;color:#7ff6ff;text-shadow:0 0 10px #
   <div class="row"><span class="cap" id="hlabel">Level</span><b class="disp" id="hbal">1</b></div>
   <div class="row"><button class="go" id="play">Play</button><button class="alt" data-go="online">Multiplayer · Duel</button><button class="alt" data-go="garage">Garage</button></div>
   <button class="alt" id="resume" hidden>Resume run</button>
-  <details><summary>How to play</summary><div><p>On a phone or tablet: use the on-screen buttons. You can slide your thumb between the two arrows. Turn the phone sideways for a wider view.</p><p>Steer: arrows or A and D. Gas: up or W. Brake: down or S. Drift: Space with steering. Nitro: Shift or N. High beams: L. Beacon: B. Camera: C. Minimap: M. Pause: Esc or P.</p><p id="abhelp" hidden>Abilities: 1 Jump, 2 Slow-mo, 3 Ghost, 4 Blast, 5 Magnet. In Duel, player 2 uses 6 to 0.</p><p>Duel: player 1 uses WASD, Left Shift and Space. Player 2 uses the arrows, Right Shift and the full stop key.</p></div></details>
+  <details><summary>How to play</summary><div><p>On a phone or tablet: use the on-screen buttons. You can slide your thumb between the two arrows. Turn the phone sideways for a wider view.</p><p>Steer: arrows or A and D. Gas: up or W. Brake: down or S. Drift: Space with steering. Nitro: Shift or N. High beams: L. Beacon: B. Camera: C. Minimap: M. Pause: Esc or P.</p><p id="abhelp" hidden>Abilities: 1 Jump, 2 Slow-mo, 3 Ghost, 4 Blast, 5 Magnet. In Duel, only player 1 can use them.</p><p>Duel: player 1 uses WASD, Left Shift and Space. Player 2 uses the arrows, Right Shift and the full stop key.</p></div></details>
   <details id="credits"><summary>Credits</summary><div><p>Race Runners, made by Andrei GG.</p><p>This game was inspired by Lane Chaser.</p></div></details>
   <div class="row"><button class="alt" data-go="ranks">My records</button><button class="alt" data-go="settings">Settings</button><button class="alt" id="fsbtn" hidden>Full screen</button></div>
   <div class="row"><button class="link" id="gfx"></button><span class="note">Light mode for school laptops and Chromebooks.</span></div>
   <div class="row"><span id="dot"></span><span class="note" id="sync">Progress saved on this device</span></div>
-  <div class="row" hidden><span class="note">Player</span><span id="me">Guest</span><span id="role">PLAYER</span></div>
+  <div class="row"><span class="note">Player</span><span id="me">Guest</span><span id="role">PLAYER</span></div>
  </section>
  <section class="screen" id="s-over" hidden>
   <div class="cap" style="color:var(--b)" id="okick">Run finished</div><h1 id="otitle" role="status">Wrecked</h1><p id="oline"></p>
@@ -159,7 +159,7 @@ body #dash #spd.k4{font-size:25px!important;color:#7ff6ff;text-shadow:0 0 10px #
   <div id="lobby" class="row"><button class="go" id="create">Create room</button><input id="code" maxlength="5" placeholder="CODE" autocomplete="off" aria-label="Join code"><button class="alt" id="join">Join</button></div>
   <div id="inroom" hidden><div id="roomcode"></div><div class="row"><button class="go" id="go">Start race</button><button class="alt" id="copy">Copy code</button><button class="alt" id="leave">Leave room</button></div><ul id="racers"></ul></div></div><button class="alt" data-go="home">← Back</button></section>
  <section class="screen" id="s-ranks" hidden><h2>My records</h2><div id="boardbox" hidden><div class="row" id="boards"></div><ol id="board"></ol><p id="boardnote" class="note"></p></div><h3>Your progress</h3><div id="prog"><b id="lvl" class="disp"></b><div class="xp"><i id="xpfill"></i></div><span id="stats" class="note"></span><span id="saved" class="note"></span></div><div class="scroll"><table id="records"></table></div><button class="alt" data-go="home">← Back</button></section>
- <section class="screen" id="s-settings" hidden><h2>Settings</h2><div class="row" id="cheats"></div><h3>Owner</h3><div class="row" id="ownin"><input id="ocode" type="password" maxlength="24" placeholder="Owner code" autocomplete="off" aria-label="Owner code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="unlock">Unlock</button></div><div class="row" id="ownout" hidden><span class="note">Owner powers are on for this browser.</span><button class="alt" id="lock">Lock this device</button></div><p class="note" id="ownmsg" role="status"></p><h3>Radio</h3><div class="row" id="radio"></div><div class="row"><button class="alt" id="addsong">Add my own song</button><button class="alt" id="rmsongs" hidden>Remove my songs</button><input type="file" id="songfile" accept="audio/*" multiple hidden></div><p class="note">Press T while driving for the next track. Songs you add stay in this browser on your device and are not uploaded.</p><p class="note" id="songmsg" role="status"></p><button class="alt" data-go="home">← Back</button></section>
+ <section class="screen" id="s-settings" hidden><h2>Settings</h2><div class="row" id="cheats"></div><h3>Your name</h3><div class="row"><input id="pname" maxlength="16" placeholder="Type a name" autocomplete="off" aria-label="Your name" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="setname">Change name</button></div><p class="note" id="namemsg" role="status"></p><h3>Owner</h3><div class="row" id="ownin"><input id="ocode" type="password" maxlength="24" placeholder="Owner code" autocomplete="off" aria-label="Owner code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="unlock">Unlock</button></div><div class="row" id="ownout" hidden><span class="note">Owner powers are on for this browser.</span><button class="alt" id="lock">Lock this device</button></div><p class="note" id="ownmsg" role="status"></p><div id="vzbox" style="width:100%;display:flex;flex-direction:column;gap:10px"><h3>Vortex Zero</h3><div class="row" id="vzin"><input id="vcode" type="password" maxlength="24" placeholder="Car code" autocomplete="off" aria-label="Vortex Zero code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="vzunlock">Unlock car</button></div><div class="row" id="vzout" hidden><span class="note">Vortex Zero is unlocked on this device. It does not give owner powers.</span><button class="alt" id="vzlock">Remove car</button></div><p class="note" id="vzmsg" role="status"></p></div><h3>Radio</h3><div class="row" id="radio"></div><div class="row"><button class="alt" id="addsong">Add my own song</button><button class="alt" id="rmsongs" hidden>Remove my songs</button><input type="file" id="songfile" accept="audio/*" multiple hidden></div><p class="note">Press T while driving for the next track. Songs you add stay in this browser on your device and are not uploaded.</p><p class="note" id="songmsg" role="status"></p><button class="alt" data-go="home">← Back</button></section>
 </div>
 <div class="hud" id="tl"><div class="cap">Score</div><div class="big" id="score">0</div><div id="combo">x1</div><div class="cap" id="info"></div></div>
 <div class="hud" id="tr"><div class="cap">Best</div><div class="big" id="best">0</div><div class="cap" id="ballabel">Level</div><div class="big" id="bal">1</div></div>
@@ -181,6 +181,7 @@ body #dash #spd.k4{font-size:25px!important;color:#7ff6ff;text-shadow:0 0 10px #
 </div>
 </div>
 <script>
+(()=>{
 const $=id=>document.getElementById(id);
 const CARS=[
  {n:"Pixel 90",d:"Boxy turbo hatch with a roof rack",c:"#8fd3ff",top:205,acc:12,grip:2.0,w:1.8,h:1.55,len:3.8,cab:[.66,.08],kit:"rack"},
@@ -192,7 +193,7 @@ const CARS=[
  {n:"Colossus",d:"Monster truck that towers over traffic",c:"#f2f6fa",top:240,acc:18,grip:1.8,w:2.4,h:2.3,len:4.8,cab:[.45,0],lift:.55,kit:"rack"},
  {n:"Photon One",d:"Twin-wing jet prototype",c:"#38d6ff",top:520,acc:38,grip:2.6,w:2.0,h:1.0,len:5.2,cab:[.28,.1],kit:"jet",jet:1},
  {n:"Nexora X1",d:"Twin-boom concept hypercar with a floating active wing",c:"#24e0ff",top:580,acc:42,grip:2.8,w:2.2,h:1.15,len:4.9,cab:[.4,0],nx:1},
- {n:"Vortex Zero",d:"Owner only. Plasma-drive hypercar with butterfly doors and a sonic boom",c:"#b56bff",top:1200,acc:105,grip:3.0,w:2.25,h:1.1,len:5.2,cab:[.3,0],brk:3.2,vz:1,owner:1}];
+ {n:"Vortex Zero",d:"Special unlock. Plasma-drive hypercar with butterfly doors and a sonic boom",c:"#b56bff",top:1200,acc:105,grip:3.0,w:2.25,h:1.1,len:5.2,cab:[.3,0],brk:3.2,vz:1,owner:1}];
 const PAINTS=["#2fc7ff","#ff4757","#38d6ff","#7cff6b","#b56bff","#f4f4f4","#222633","#ff8ad0"];
  const TRAFFIC=[["Light","Open road. Good for practising drifts.",1.7],["Normal","A steady flow with room to weave.",1],["Busy","Tight gaps and plenty of near misses.",.75],["Chaos","Packed lanes. Expect trouble.",.56]];
 const MAPDESC={"Green highway":"Daytime motorway, gantry signs and wind turbines.","Night city":"Neon towers and street lights.","Coast":"Palm trees and bright sky.","Desert":"Cacti and red mesas.","Snow pass":"Pines under a pale sky.","Rain city":"Wet asphalt and glowing reflections."};
@@ -207,13 +208,17 @@ const MAPS={
 const SEA={top:"#3b8fd8",hz:"#cdeefa",g:"#0f6fa8",road:"#1283bd",obj:"buoy"};
 const MODES=["Free roam","Police chase","Rival race","Score rush","Swim","Duel"];
 const BLURB={"Free roam":"Endless traffic. Chase your best score.","Police chase":"Up to three patrol cars hunt you. Stay fast.","Rival race":"5 km against three rivals.","Score rush":"Reach 100,000 points as fast as you can.","Swim":"Swim the bay and slip past the boats.","Duel":"Two players, one keyboard. First to 3 km wins."};
-const S={car:8,paint:0,map:"Green highway",traffic:1,beams:true,brakes:false,beacon:true,mode:"Free roam",god:true,nitro:true,sound:true,radio:true,track:0,quick:true,chrome:/CrOS/.test(navigator.userAgent),chromeSet:false,insane:false,hq:true,hood:false};
+const S={name:"",car:8,paint:0,map:"Green highway",traffic:1,beams:true,brakes:false,beacon:true,mode:"Free roam",god:true,nitro:true,sound:true,radio:true,track:0,quick:true,chrome:/CrOS/.test(navigator.userAgent),chromeSet:false,insane:false,hq:true,hood:false};
 let rec={};
 try{Object.assign(S,JSON.parse(localStorage.gr_set||"{}"));rec=JSON.parse(localStorage.gr_rec||"{}")}catch(e){}
 if(!CARS[S.car])S.car=8;if(!MAPS[S.map])S.map="Green highway";if(!TRAFFIC[S.traffic])S.traffic=1;if(!MODES.includes(S.mode))S.mode="Free roam";
 const save=()=>{stats.ts=Date.now();try{localStorage.gr_set=JSON.stringify(S);localStorage.gr_rec=JSON.stringify(rec);localStorage.gr_stats=JSON.stringify(stats)}catch(e){}cloudSoon()};
 const fmt=n=>Math.round(n).toLocaleString("en");
-let boss=false,db=null,me=null,userApi=null,uid=null;
+const cleanName=v=>typeof v==="string"?[...v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/\s+/g," ").trim()].slice(0,16).join("").trim():"";
+function showName(){put("me",cleanName(S.name)||(window.claude?me&&me.name||"Player":boss?"Andrei GG":"Guest"));if(document.activeElement!==$("pname"))$("pname").value=cleanName(S.name)}
+function changeName(){S.name=cleanName($("pname").value);$("pname").value=S.name;$("pname").blur();save();showName();sendNow();if(typeof publishScore==="function")publishScore();put("namemsg",S.name?"Name changed to "+S.name+".":"Name reset.")}
+$("setname").onclick=changeName;$("pname").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")changeName()});
+let boss=false,vip=false,db=null,me=null,userApi=null,uid=null;
 const god=()=>boss&&S.god,endless=()=>boss&&S.nitro,quick=()=>boss&&S.quick,online=()=>S.mode==="Online race";
 let stats={xp:0,km:0,runs:0,ts:0};
 try{Object.assign(stats,JSON.parse(localStorage.gr_stats||"{}"))}catch(e){}
@@ -312,7 +317,7 @@ function others(){
 const leader=()=>peersNow().slice().sort((a,b)=>finite(a.presence.t,0,9e15)-finite(b.presence.t,0,9e15)||(a.peer<b.peer?-1:1))[0];
 function sendNow(){
  if(!net.room)return;const p=players[0];
- const d={gr:1,t:net.joined,paint:S.paint,car:carIx(),race:net.race,go:net.go||0,x:+p.x.toFixed(2),z:+p.z.toFixed(1),v:online()&&state==="play"&&count<=0?+p.v.toFixed(1):0,fin:+net.fin.toFixed(2)};
+ const d={gr:1,t:net.joined,paint:S.paint,car:carIx(),name:cleanName(S.name),race:net.race,go:net.go||0,x:+p.x.toFixed(2),z:+p.z.toFixed(1),v:online()&&state==="play"&&count<=0?+p.v.toFixed(1):0,fin:+net.fin.toFixed(2)};
  net.room.presence(d).catch(()=>{});
 }
 function netTick(t){
@@ -329,8 +334,8 @@ function renderRoom(){
  for(const id of["create","join"])$(id).disabled=!rooms||net.busy;
  put("netstat",net.msg||(!rooms?"Online racing is not available in this view.":on?(leader()&&leader().sameTab?"Share the code. Press Start race when everyone is listed.":"Waiting for the host to start the race."):"Create a room and send the code to a friend who has this game open, or enter theirs. Up to 4 players."));
  if(!on)return;put("roomcode",net.code);const l=leader();$("go").disabled=!(l&&l.sameTab);
- const list=peersNow(),sig=JSON.stringify(list.map(q=>[q.peer,q.by,q.presence.paint,q.presence.race===net.race&&q.presence.fin,net.names[q.by],l&&q.peer===l.peer]));if(sig===net.sig)return;net.sig=sig;
- $("racers").replaceChildren(...list.map((q,i)=>{const li=document.createElement("li"),c=document.createElement("b"),w=document.createElement("span"),v=document.createElement("small");c.textContent="●";c.style.color=PAINTS[finite(q.presence.paint,0,7)|0];w.textContent=(net.names[q.by]||"Racer "+(i+1))+(q.sameTab?" (you)":"");v.textContent=q.presence.race===net.race&&q.presence.fin>0?finite(q.presence.fin,0,1e5).toFixed(1)+" s":l&&q.peer===l.peer?"host":"";li.append(c,w,v);return li}));
+ const list=peersNow(),sig=JSON.stringify(list.map(q=>[q.peer,q.by,q.presence.paint,q.presence.name,q.presence.race===net.race&&q.presence.fin,net.names[q.by],l&&q.peer===l.peer]));if(sig===net.sig)return;net.sig=sig;
+ $("racers").replaceChildren(...list.map((q,i)=>{const li=document.createElement("li"),c=document.createElement("b"),w=document.createElement("span"),v=document.createElement("small");c.textContent="●";c.style.color=PAINTS[finite(q.presence.paint,0,7)|0];w.textContent=(cleanName(q.presence.name)||net.names[q.by]||"Racer "+(i+1))+(q.sameTab?" (you)":"");v.textContent=q.presence.race===net.race&&q.presence.fin>0?finite(q.presence.fin,0,1e5).toFixed(1)+" s":l&&q.peer===l.peer?"host":"";li.append(c,w,v);return li}));
  const need=list.map(q=>q.by).filter(b=>b&&!(b in net.names));if(need.length&&userApi){need.forEach(b=>net.names[b]="");userApi.profiles(need).then(ps=>{for(const b of need)net.names[b]=(ps[b]||{}).name||"";net.sig=""})}
 }
 async function enter(code,host=false){
@@ -350,7 +355,7 @@ $("leave").onclick=()=>{if(net.room)net.room.leave().catch(()=>{});net.room=null
 function role(label){put("role",label);$("role").classList.toggle("boss",boss);put("tag",boss?"Owner powers active: abilities and cheats are yours.":"Shave past traffic to build your combo.")}
 async function connect(){
  if(!window.claude||!claude.use){rooms=p2pRooms;boardState="The shared leaderboard is not available in this view.";renderBoard();renderRoom();return}
- claude.use("user").then(async u=>{userApi=u;if(!u)return;const m=await u.me();me=m;boss=!!(m.isOwner||m.canEdit);put("me",m.name||"Player");role(m.isOwner?"OWNER":m.canEdit?"ADMIN":"PLAYER");menu();renderBoard()});
+ claude.use("user").then(async u=>{userApi=u;if(!u)return;const m=await u.me();me=m;boss=m.isOwner===true;role(boss?"OWNER":"PLAYER");menu();renderBoard()});
  claude.use("room").then(r=>{rooms=r;renderRoom()});
  const[d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
  uid=u?await u.id():null;
@@ -378,13 +383,13 @@ function menu(){
  chips("traffic",TRAFFIC.map(([n,d],i)=>[card(n,d,["#8fd3ff","#eafaff","#ffd36e","#ff7a6b"][i]),S.traffic===i,()=>{S.traffic=i;fresh();step=3},"card"]));
  chips("big",[["INSANE"+(S.insane?": on":": off"),S.insane,()=>{S.insane=!S.insane;fresh()}]]);
  $("summary").textContent=`${S.mode} · ${S.map} · ${TRAFFIC[S.traffic][0]} traffic${S.insane?" · insane":""}`;
- chips("cars",CARS.filter(c=>!c.owner||boss).map((c,i)=>[card(c.n,c.d,c.c,[["Top speed",c.top/580],["Acceleration",c.acc/42],["Handling",c.grip/2.8]].map(([l,v])=>`<i>${l}<span style="color:${c.c}"><s style="width:${Math.min(1,v)*100}%"></s></span></i>`).join("")+`<small>${c.top} km/h · ${Math.round(c.top*1.25)} with nitro</small><span class="tag">${carIx()===i?"SELECTED":c.owner?"OWNER ONLY":"OWNED"}</span>`),carIx()===i,()=>{S.car=i},"card"]));
+ chips("cars",CARS.filter(c=>!c.owner||(boss||vip)&&!duel()).map((c,i)=>[card(c.n,c.d,c.c,[["Top speed",c.top/580],["Acceleration",c.acc/42],["Handling",c.grip/2.8]].map(([l,v])=>`<i>${l}<span style="color:${c.c}"><s style="width:${Math.min(1,v)*100}%"></s></span></i>`).join("")+`<small>${c.top} km/h · ${Math.round(c.top*1.25)} with nitro</small><span class="tag">${carIx()===i?"SELECTED":c.owner?(boss?"OWNER ONLY":"UNLOCKED"):"OWNED"}</span>`),carIx()===i,()=>{S.car=i},"card"]));
  chips("paints",PAINTS.map((c,i)=>["",S.paint===i,()=>S.paint=i,"sw",c]));
  chips("gear",GEAR.map(([k,n,d],i)=>[card(n,d,["#ffe27a","#ff9f2e","#7fa0ff"][i],`<span class="tag">${S[k]?"FITTED":"OFF"}</span>`),S[k],()=>{S[k]=!S[k]},"card"]));
  chips("cheats",[...(boss?[["Invincible","god"],["Endless nitro","nitro"],["Instant recharge","quick"]]:[]),["Sound","sound"],["High graphics","hq"],["Hood camera","hood"]].map(([l,k])=>[l+(S[k]?": on":": off"),S[k],()=>{S[k]=!S[k];if(k==="hq")size()}]));
  radioMenu();
  $("records").innerHTML="<tr><th>Mode</th><th>Best score</th><th>Best combo</th><th>Best time</th></tr>"+[...MODES.slice(0,5),"Online race"].map(m=>{const r=rec[m]||{};return`<tr><td>${m}</td><td>${r.score?fmt(r.score):"–"}</td><td>${r.combo?"x"+r.combo:"–"}</td><td>${r.time?r.time.toFixed(1)+" s":"–"}</td></tr>`}).join("");
- $("resume").hidden=state!=="paused";$("gfx").textContent="Chromebook mode: "+(S.chrome?"on":"off");$("snd").textContent=S.sound?"SOUND ON":"SOUND OFF";$("abhelp").hidden=!boss;showProgress();$("hlabel").textContent=boss?"Balance":"Level";$("hbal").textContent=boss?"€∞":level();
+ $("resume").hidden=state!=="paused";$("gfx").textContent="Chromebook mode: "+(S.chrome?"on":"off");$("snd").textContent=S.sound?"SOUND ON":"SOUND OFF";$("abhelp").hidden=!boss;showProgress();$("hlabel").textContent=boss?"Balance":"Level";$("hbal").textContent=boss?"€∞":level();showName();
 }
 $("play").onclick=()=>show("setup",0);$("next").onclick=()=>show("setup",step+1);$("back").onclick=()=>step?show("setup",step-1):show("home");
 $("again").onclick=()=>{if(online())show("online");else start()};$("duelbtn").onclick=()=>{S.mode="Duel";fresh();show("setup",1)};$("ocar").onclick=()=>show("garage");$("gfx").onclick=()=>{setChrome(!S.chrome);menu()};$("snd").onclick=()=>{S.sound=!S.sound;if(S.sound)audio();save();menu()};
@@ -393,7 +398,7 @@ for(const b of document.querySelectorAll("[data-go]"))b.onclick=()=>show(b.datas
 const ABIL=[
  {n:"Jump",t:1.3,cd:5},{n:"Slow-mo",t:5,cd:18},{n:"Ghost",t:6,cd:18},{n:"Blast",t:.6,cd:12},{n:"Magnet",t:8,cd:20}];
 function ability(i,k){
- const p=players[i];if(!boss||state!=="play"||count>0||!p||p.cd[k]>0||(k===0&&p.on[0]>0))return;
+ const p=players[i];if(!boss||i!==0||state!=="play"||count>0||!p||p.cd[k]>0||(k===0&&p.on[0]>0))return;
  const A=ABIL[k];p.on[k]=A.t;p.cd[k]=quick()?0:A.cd;usedPower=true;say(A.n);beep(300+k*120);
  if(k===3){flash=.5;p.shake=1;boom(p.x,p.z+14,true);for(const c of traffic){const rel=c.z-p.z;if(!c.fly&&rel>-6&&rel<80){fling(c,c.x>p.x?1:-1);c.done[i]=true;p.score+=100}}
   for(const c of players[0].cops)c.gap=Math.min(150,c.gap+60)}
@@ -409,11 +414,11 @@ let state="menu",players=[],traffic=[],keys={},msgT=0,showMap=true,clock=0;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),LANE=3.5,LANES=[-5.25,-1.75,1.75,5.25];
 const swim=()=>S.mode==="Swim",duel=()=>S.mode==="Duel";
 /* the owner-only car (always last in the list) falls back to Nexora for everyone else */
-const carIx=()=>CARS[S.car].owner&&!boss?8:S.car;
+const carIx=()=>CARS[S.car].owner&&(duel()||!(boss||vip))?8:S.car;
 function car(){return swim()?{top:55,acc:5,grip:2,w:1.1,h:.6,len:2}:CARS[carIx()]}
 function reset(){
  clock=0;parts=[];debris=[];ramps=[];meteors=[];flash=0;count=0;const mk=(x,color)=>({x,z:0,v:swim()?3:20,score:0,combo:1,best:1,ct:0,nos:1,flash:0,beacon:0,yaw:0,paid:0,sx:0,cx:null,inv:0,on:[0,0,0,0,0],shake:0,lean:0,spin:0,fcd:0,bcd:0,cd:[0,0,0,0,0],air:0,flip:0,boost:false,brake:false,color,bust:0});
- players=duel()?[mk(-1.75,PAINTS[S.paint]),mk(1.75,S.paint===2?"#ff4757":"#38d6ff")]:[mk(1.75,PAINTS[S.paint])];
+ players=duel()?[mk(-1.75,PAINTS[S.paint]),mk(1.75,S.paint===0||S.paint===2?"#ff4757":"#38d6ff")]:[mk(1.75,PAINTS[S.paint])];
  traffic=[];if(swim()){for(let z=45;z<420;z+=22)spawn(z)}else{path=2;for(let z=45;z<420;z+=rowGap())spawnRow(z)}
  players[0].cops=S.mode==="Police chase"?[{x:-1.75,gap:45}]:[];
  players[0].rivals=S.mode==="Rival race"?[0,1,2].map(i=>({x:LANES[i],z:8+i*7,v:0,top:Math.min(car().top,580)/3.6*(.72+i*.05),color:["#ff4757","#38d6ff","#7cff6b"][i]})):[];
@@ -507,7 +512,7 @@ async function addSongs(files){
 async function removeSongs(){stopSong();songs=[];S.track=0;try{await idb("readwrite",st=>st.clear())}catch(e){}save();menu()}
 function radioMenu(){
  const pick=v=>()=>{audio();if(S.track!==v){stopSong();mStep=0}S.track=v;S.radio=true;preview=true};
- chips("radio",[["Radio"+(S.radio?": on":": off"),S.radio,()=>{audio();S.radio=!S.radio;preview=S.radio}],...TRACKS.map((t,i)=>[`${t.n} · ${t.d}`,S.track===i,pick(i)]),...songs.map(o=>["My song: "+o.name,S.track==="u:"+o.name,pick("u:"+o.name)])]);
+ chips("radio",[["Radio"+(S.radio?": on":": off"),S.radio,()=>{audio();S.radio=!S.radio;preview=S.radio}],...TRACKS.map((t,i)=>[`${t.n} · ${t.d}`,S.track===i,pick(i)]),...songs.map(o=>["My song: "+o.name.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),S.track==="u:"+o.name,pick("u:"+o.name)])]);
  $("rmsongs").hidden=!songs.length;$("songmsg").textContent=songMsg;
 }
 function beep(f){if(!ac||!S.sound)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}
@@ -530,11 +535,11 @@ function input(i,a){if(!duel())return keys["t_"+a]||BIND.some(b=>b[a].some(c=>ke
 addEventListener("keydown",e=>{
  const k=e.key.toLowerCase();
  if(state==="play"){
-  const d=/^Digit(\d)$/.exec(e.code);if(d&&!e.repeat){const n=(+d[1]+9)%10;if(n<5)ability(0,n);else if(duel())ability(1,n-5)}
+  const d=/^Digit(\d)$/.exec(e.code);if(d&&!e.repeat){const n=(+d[1]+9)%10;if(n<5)ability(0,n)}
   keys[e.code]=true;if(/^(Arrow|Space|Period)/.test(e.code))e.preventDefault();
   if(!e.repeat){if(k==="l")toggle(players[0],"flash");if(k==="b")toggle(players[0],"beacon");if(k==="m")showMap=!showMap;if(k==="t"){nextTrack();S.radio=true}if(k==="c")S.hood=!S.hood;if(k==="g"){setChrome(!S.chrome);say("Chromebook mode "+(S.chrome?"on":"off"))}}
   if(k==="escape"||k==="p")pause();
- }else if(k==="enter"&&e.target.tagName!=="BUTTON")start();
+ }else if(k==="enter"){if(!e.repeat&&(state==="menu"||state==="over")&&!/^(BUTTON|SUMMARY|INPUT|A)$/.test(e.target.tagName))start()}
  else if((k==="escape"||k==="p")&&state==="paused")resume();
 });
 addEventListener("keyup",e=>keys[e.code]=false);
@@ -558,13 +563,13 @@ function touchHud(live,p){
 }
 function drive(p,i,dt){
  const C=car(),top=C.top/3.6*(S.insane?1.35:1);
- if(endless())p.nos=1;
+ if(endless()&&i===0)p.nos=1;
  p.boost=input(i,"nos")&&p.nos>.01;p.brake=input(i,"brake");
  const max=p.boost?top*1.25:top;
  if(input(i,"gas")||p.boost)p.v+=C.acc*(S.insane?1.5:1)*(p.boost?1.8:1)*Math.max(0,1-p.v/max)*dt*1.4;else p.v-=(swim()?1:4)*dt;
  if(p.brake)p.v-=(swim()?8:(S.brakes?68:38)*(C.brk||1))*dt;
  if(p.v>max)p.v-=20*dt;
- if(p.boost&&!endless())p.nos=Math.max(0,p.nos-.3*dt);
+ if(p.boost&&!(endless()&&i===0))p.nos=Math.max(0,p.nos-.3*dt);
  const steer=(input(i,"right")?1:0)-(input(i,"left")?1:0),drift=input(i,"drift")&&steer&&p.v>(swim()?3:15);
  p.sx+=(steer-p.sx)*(1-Math.exp(-dt*(steer?4.2:5.5)));
  p.yaw+=(p.sx*(drift?.42:.1)-p.yaw)*(1-Math.exp(-dt*4.5));
@@ -638,7 +643,7 @@ function racers(p,dt){
 function update(dt){
  fxStep(dt);
  if(count>0){const was=Math.ceil(count);count-=dt;if(count<=0){say("GO!");beep(880)}else if(Math.ceil(count)!==was){say(String(Math.ceil(count)));beep(440)}return}
- clock+=dt;const C=car();if(C.owner)usedPower=true;if(S.insane)wild(dt);
+ clock+=dt;const C=car();if(C.owner||god()||endless()||quick())usedPower=true;if(S.insane)wild(dt);
  const prev=players.map(p=>p.z),front0=Math.max(...prev);players.forEach((p,i)=>drive(p,i,dt));
  follow(dt,players.some(p=>p.on[1]>0)?.35:1);
  if(duel()){const[a,b]=players,C=car();if(a.on[2]<=0&&b.on[2]<=0&&Math.abs(a.air-b.air)<1&&Math.abs(a.z-b.z)<C.len&&Math.abs(a.x-b.x)<C.w*.92){
@@ -1034,10 +1039,21 @@ cv.addEventListener("webglcontextlost",e=>{e.preventDefault();pause()});cv.addEv
 /* owner code: only its fingerprint (hash) is stored in this file, never the code itself */
 const OWNER_HASH="cd1454f84d2575fa120d30fc1c86b29bbed95adc03db75f61a9da3c02da113e9";
 const tidy=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,"");
-async function isOwnerCode(v){try{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(tidy(v)));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")===OWNER_HASH}catch(e){return false}}
+async function matches(v,hash){try{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(tidy(v)));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")===hash}catch(e){return false}}
+const isOwnerCode=v=>matches(v,OWNER_HASH);
 function setOwner(on){
- boss=on;$("ownin").hidden=on;$("ownout").hidden=!on;$("me").parentElement.hidden=!on;if(on)put("me","Andrei GG");role(on?"OWNER":"PLAYER");
- if(!on&&state!=="menu"){state="menu";reset();screen="settings";$("resume").hidden=true}menu()}
+ boss=on;$("ownin").hidden=on;$("ownout").hidden=!on;$("vzbox").hidden=on;role(on?"OWNER":"PLAYER");
+ if(!on)endRun();menu()}
+/* locking in the middle of a run ends that run, so nothing carries over */
+function endRun(){if(state!=="menu"){state="menu";reset();screen="settings";$("resume").hidden=true}}
+/* second code: unlocks only the Vortex Zero, never any owner power */
+const CAR_HASH="9a5d264d08ffcddd275345a454db465cd4173896a5fa228bc24b9ae5a23ab300";
+function setVip(on){vip=on;$("vzin").hidden=on;$("vzout").hidden=!on;if(!on&&!boss)endRun();menu()}
+async function unlockCar(){if(await matches($("vcode").value,CAR_HASH)){try{localStorage.gr_vz=tidy($("vcode").value)}catch(e){}$("vcode").value="";setVip(true);S.car=9;save();menu();put("vzmsg","Unlocked. Vortex Zero is selected.")}else put("vzmsg","That car code is not right.")}
+$("vzunlock").onclick=unlockCar;$("vcode").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")unlockCar()});
+$("vzlock").onclick=()=>{try{localStorage.removeItem("gr_vz")}catch(e){}put("vzmsg","Removed.");setVip(false)};
+/* if a code is locked in another tab, lock this one too */
+addEventListener("storage",e=>{if((e.key==="gr_owner"||e.key===null)&&!e.newValue&&boss)setOwner(false);if((e.key==="gr_vz"||e.key===null)&&!e.newValue&&vip)setVip(false)});
 async function unlock(){const v=$("ocode").value;if(await isOwnerCode(v)){try{localStorage.gr_owner=tidy(v)}catch(e){}$("ocode").value="";put("ownmsg","Unlocked.");setOwner(true)}else put("ownmsg","That code is not right.")}
 $("unlock").onclick=unlock;$("ocode").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")unlock()});
 $("lock").onclick=()=>{try{localStorage.removeItem("gr_owner")}catch(e){}put("ownmsg","Locked.");setOwner(false)};
@@ -1046,7 +1062,8 @@ const fsSync=()=>{$("fsbtn").hidden=!document.documentElement.requestFullscreen|
 $("fsbtn").onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:"hide"})).catch(()=>{})};
 document.addEventListener("fullscreenchange",()=>{fsSync();size()});fsSync();
 reset();menu();size();hud();renderBoard();renderRoom();connect();requestAnimationFrame(loop);
-(async()=>{let v="";try{v=localStorage.gr_owner||""}catch(e){}if(v&&await isOwnerCode(v))setOwner(true)})();
+(async()=>{let v="",c="";try{v=localStorage.gr_owner||"";c=localStorage.gr_vz||""}catch(e){}if(c&&await matches(c,CAR_HASH))setVip(true);if(v&&await isOwnerCode(v))setOwner(true)})();
 idb("readonly",st=>st.getAll()).then(l=>{songs=l||[];if(screen==="settings")menu()}).catch(()=>{});
+})();
 </script>
 </body></html>
