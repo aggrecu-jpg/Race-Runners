@@ -141,12 +141,45 @@ body #dash #spd.k4{font-size:25px!important;color:#7ff6ff;text-shadow:0 0 10px #
 </style>
 <div id="app">
 <canvas id="c" aria-label="Road view"></canvas><div id="vig" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><div id="evt" hidden></div>
+<style>
+#own{position:fixed;inset:0;z-index:60;overflow:auto;touch-action:pan-y;background:#04070d;padding:34px 14px 60px;-webkit-overflow-scrolling:touch}
+.own-box{width:min(560px,100%);margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.own-box p{margin:0}.own-box h4{margin:8px 0 0;font:700 13px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#ffd76a}
+.own-head{display:flex;justify-content:space-between;align-items:center;font:italic 700 24px var(--disp);color:#ffd76a}
+.own-box input{background:#000a;color:var(--fg);border:1px solid #ffd76a66;border-radius:8px;padding:13px;font-size:16px;user-select:text;-webkit-user-select:text}
+.own-box button.own-gold{background:linear-gradient(100deg,#ffe58a,#ffb21f);color:#1b1200;border:0;font-weight:800}
+.own-box button.own-red{border-color:#ff5a5a;color:#ff9a9a}
+.own-three,.own-tabs,.own-chips{display:flex;flex-wrap:wrap;gap:8px}.own-three span{border:1px solid #ffd76a66;border-radius:99px;padding:6px 12px}
+.own-tabs button{flex:1;padding:10px 4px;font-size:12px}.own-box button.on{border-color:#ffd76a;background:#ffd76a26}
+.own-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.own-slot{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
+.own-slot div{display:flex;gap:6px;flex-wrap:wrap}.own-slot button{padding:7px 10px}.own-slot small,.own-sub,.own-row small{color:var(--mute);font-size:12px}.own-slot.empty{color:var(--mute);border-style:dashed;align-items:center;justify-content:center;min-height:70px}
+.own-box button.own-perk{display:flex;justify-content:space-between;width:100%}.own-row{border-bottom:1px solid var(--line);padding:6px 0;display:flex;flex-direction:column}
+#own-note{color:#ffd76a;min-height:1.2em}
+#ownhome{border-color:#ffd76a;color:#ffd76a}
+#gmsg{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:80;width:min(620px,92vw);box-sizing:border-box;pointer-events:none;text-align:center;padding:16px 18px 20px;border-radius:18px;border:2px solid #ffd35c;background:linear-gradient(180deg,#241a02f2,#0d0900f2);animation:gin .5s cubic-bezier(.2,1.6,.4,1),glow 1.6s ease-in-out .5s infinite alternate;box-shadow:0 0 28px #ffb21f99}
+#gmsg .crown{font-size:34px;color:#ffd35c;text-shadow:0 0 14px #ffb21f;display:block;line-height:1}#gmsg .ownertag{display:inline-block;margin:4px 0 8px;font-size:11px}
+#gmsg-t{display:block;font:italic 800 clamp(22px,6.5vw,34px) var(--disp);text-transform:uppercase;overflow-wrap:anywhere;background:linear-gradient(110deg,#c88a12 0,#ffd65a 30%,#fffbe0 45%,#ffd65a 60%,#c88a12 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.2s linear infinite;filter:drop-shadow(0 0 8px #ffb21f88)}
+#gmsg-s i{position:absolute;color:#ffe58a;font-style:normal;text-shadow:0 0 8px #ffb21f;opacity:0;animation:spark 1.8s ease-in-out infinite}
+@keyframes gin{from{transform:translateX(-50%) scale(.4);opacity:0}}@keyframes glow{to{box-shadow:0 0 60px #ffd35ccc}}@keyframes shine{from{background-position:120% 0}to{background-position:-100% 0}}@keyframes spark{40%{opacity:1;transform:translateY(-6px) scale(1.25) rotate(40deg)}100%{opacity:0;transform:translateY(-18px) scale(.4)}}
+#gcount{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#ffd35c;text-shadow:0 0 30px #ffb21f,0 3px 10px #000;font-family:var(--disp)}
+#gcount small{font:800 26px var(--disp);text-transform:uppercase;letter-spacing:.1em;text-align:center;padding:0 16px}#gcount b{font:italic 800 150px/1 var(--disp);animation:pop .3s ease-out}
+#gevent{position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;text-align:center;max-width:90vw}
+#gevent b{display:inline-block;padding:5px 14px;border-radius:99px;background:linear-gradient(100deg,#ffe58a,#ffb21f);color:#1b1200;font:800 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 18px #ffd23d99}
+#gevent small{display:block;font:700 11px system-ui,sans-serif;color:#ffe9a8;text-shadow:0 1px 4px #000}
+@media(prefers-reduced-motion:reduce){#gmsg,#gmsg-t,#gcount b{animation:none}}
+</style>
+<div id="own" hidden></div>
+<div id="gmsg" hidden role="alert"><div id="gmsg-s"></div><span class="crown">♛</span><em class="ownertag">OWNER</em><span id="gmsg-t"></span></div>
+<div id="gcount" hidden aria-live="assertive"></div>
+<div id="gevent" hidden><b></b><small></small></div>
+
 <div id="menu">
  <section class="screen" id="s-home">
   <div class="row" style="flex-wrap:nowrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzA3MTAyNCIvPjxzdG9wIG9mZnNldD0iLjYyIiBzdG9wLWNvbG9yPSIjMWIyNDU4Ii8+PHN0b3Agb2Zmc2V0PSIuNjMiIHN0b3AtY29sb3I9IiMwNzBiMTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNzBiMTIiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImdvIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjhmZjNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjRlMGZmIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzdW4iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQyM2QiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjRmN2IiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2JnKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAyNTYpIHNjYWxlKDEpIHRyYW5zbGF0ZSgtMjU2IC0yNTYpIj48cGF0aCBkPSJNMTUwIDMyMmExMDYgMTA2IDAgMCAxIDIxMiAweiIgZmlsbD0idXJsKCNzdW4pIi8+CjxwYXRoIGZpbGw9IiMxYjI0NTgiIGQ9Ik0xNDQgMjY0aDIyNHY2SDE0NHpNMTQ0IDI5MGgyMjR2OUgxNDR6Ii8+CjxwYXRoIGQ9Ik0yMzggMzIyaDM2bDE1MCAxOTBIODh6IiBmaWxsPSIjMTExYTJjIi8+CjxwYXRoIGQ9Ik0yMzggMzIyaDVMMTA0IDUxMkg4MnpNMjY5IDMyMmg1bDE1NiAxOTBoLTIyeiIgZmlsbD0idXJsKCNnbykiLz4KPHBhdGggZD0iTTI1MiA0NDhoOGw1IDM2aC0xOHpNMjU0IDQ4Nmg0bDExIDI2aC0yNnoiIGZpbGw9IiNlZmZhZmYiLz4KPHBhdGggZD0iTTI1NiA0OGwxMTIgMTY0LTExMi01MC0xMTIgNTB6IiBmaWxsPSJ1cmwoI2dvKSIgc3Ryb2tlPSIjMDcwYjEyIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgNDh2MTE0bC0xMTIgNTB6IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiLz4KPC9nPjwvZz48cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iNTA0IiBoZWlnaHQ9IjUwNCIgcng9IjEwOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvKSIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9zdmc+" alt="" width="52" height="52"><div class="cap" style="color:var(--b);letter-spacing:.3em">Midnight sprint across town</div></div>
   <h1>Race<br>Runners</h1>
   <div class="cap">BY Andrei GG · REALISTIC PROTOTYPE</div>
   <p id="tag">Shave past traffic to build your combo.</p>
+  <button class="alt" id="ownhome" hidden>♛ Owner panel</button>
   <p class="note">Earn €1 for every 80 metres you drive. Spend it in the Garage and on new roads.</p>
   <p class="note" id="daily"></p>
   <div class="row"><span class="cap" id="hlabel">Level</span><b class="disp" id="hbal">1</b></div>
@@ -179,7 +212,7 @@ body #dash #spd.k4{font-size:25px!important;color:#7ff6ff;text-shadow:0 0 10px #
   <div id="lobby" class="row"><button class="go" id="create">Create room</button><input id="code" maxlength="5" placeholder="CODE" autocomplete="off" aria-label="Join code"><button class="alt" id="join">Join</button></div>
   <div id="inroom" hidden><div id="roomcode"></div><div class="row"><button class="go" id="go">Start race</button><button class="alt" id="copy">Copy code</button><button class="alt" id="leave">Leave room</button></div><ul id="racers"></ul></div></div><button class="alt" data-go="home">← Back</button></section>
  <section class="screen" id="s-ranks" hidden><h2>My records</h2><div id="boardbox" hidden><div class="row" id="boards"></div><ol id="board"></ol><p id="boardnote" class="note"></p></div><h3>Your progress</h3><div id="prog"><b id="lvl" class="disp"></b><div class="xp"><i id="xpfill"></i></div><span id="stats" class="note"></span><span id="saved" class="note"></span></div><h3>Goals</h3><div id="goals" style="max-height:34vh;overflow:auto;width:100%"></div><div class="scroll"><table id="records"></table></div><button class="alt" data-go="home">← Back</button></section>
- <section class="screen" id="s-settings" hidden><h2>Settings</h2><div class="row" id="cheats"></div><h3>Your name</h3><div class="row"><input id="pname" maxlength="16" placeholder="Type a name" autocomplete="off" aria-label="Your name" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="setname">Change name</button></div><p class="note" id="namemsg" role="status"></p><h3>Owner</h3><div class="row" id="ownin"><input id="ocode" type="password" maxlength="24" placeholder="Owner code" autocomplete="off" aria-label="Owner code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="unlock">Unlock</button></div><div class="row" id="ownout" hidden><span class="note">Owner powers are on for this browser.</span><button class="alt" id="lock">Lock this device</button></div><p class="note" id="ownmsg" role="status"></p><div id="vzbox" style="width:100%;display:flex;flex-direction:column;gap:10px"><h3>Secret code</h3><div class="row" id="vzin"><input id="vcode" type="password" maxlength="24" placeholder="Secret code" autocomplete="off" aria-label="Secret code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="vzunlock">Use code</button></div><div class="row" id="vzout" hidden><span class="note">A secret car is unlocked on this device. It does not give owner powers.</span><button class="alt" id="vzlock">Remove secret car</button></div><p class="note" id="vzmsg" role="status"></p></div><h3>Radio</h3><div class="row" id="radio"></div><div class="row"><button class="alt" id="addsong">Add my own song</button><button class="alt" id="rmsongs" hidden>Remove my songs</button><input type="file" id="songfile" accept="audio/*" multiple hidden></div><p class="note">Press T while driving for the next track. Songs you add stay in this browser on your device and are not uploaded.</p><p class="note" id="songmsg" role="status"></p><button class="alt" data-go="home">← Back</button></section>
+ <section class="screen" id="s-settings" hidden><h2>Settings</h2><div class="row" id="cheats"></div><h3>Your name</h3><div class="row"><input id="pname" maxlength="16" placeholder="Type a name" autocomplete="off" aria-label="Your name" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="setname">Change name</button></div><p class="note" id="namemsg" role="status"></p><h3>Owner</h3><div class="row"><button class="alt" id="ownopen">♛ Owner code</button></div><div id="vzbox" style="width:100%;display:flex;flex-direction:column;gap:10px"><h3>Secret code</h3><div class="row" id="vzin"><input id="vcode" type="password" maxlength="24" placeholder="Secret code" autocomplete="off" aria-label="Secret code" style="width:230px;max-width:100%;background:#000a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text"><button class="alt" id="vzunlock">Use code</button></div><div class="row" id="vzout" hidden><span class="note">A secret car is unlocked on this device. It does not give owner powers.</span><button class="alt" id="vzlock">Remove secret car</button></div><p class="note" id="vzmsg" role="status"></p></div><h3>Radio</h3><div class="row" id="radio"></div><div class="row"><button class="alt" id="addsong">Add my own song</button><button class="alt" id="rmsongs" hidden>Remove my songs</button><input type="file" id="songfile" accept="audio/*" multiple hidden></div><p class="note">Press T while driving for the next track. Songs you add stay in this browser on your device and are not uploaded.</p><p class="note" id="songmsg" role="status"></p><button class="alt" data-go="home">← Back</button></section>
 </div>
 <div class="hud" id="tl"><div class="cap">Score</div><div class="big" id="score">0</div><div id="combo">x1</div><div class="cap" id="info"></div></div>
 <div class="hud" id="tr"><div class="cap">Best</div><div class="big" id="best">0</div><div class="cap" id="ballabel">Level</div><div class="big" id="bal">1</div></div>
@@ -240,7 +273,7 @@ const fmt=n=>Math.round(n).toLocaleString("en");
 /* shop: €1 for every 80 metres driven. Pixel 90, Nexora X1 and the Green highway are free. The owner has everything. */
 const PRICE={c1:2000,c2:2000,c6:2000,c3:5000,c4:5000,c5:10000,c7:10000,mCoast:2000,mDesert:2000,"mSnow pass":5000,"mNight city":5000,"mRain city":10000,beams:2000,brakes:5000,beacon:10000};
 const owns=()=>Array.isArray(stats.own)?stats.own.filter(k=>Object.prototype.hasOwnProperty.call(PRICE,k)):[];
-const has=k=>boss||!(k in PRICE)||owns().includes(k),fitted=k=>S[k]&&has(k),mapName=()=>has("m"+S.map)?S.map:"Green highway";
+const has=k=>boss||ef.cars&&/^c\d/.test(k)||!(k in PRICE)||owns().includes(k),fitted=k=>S[k]&&has(k),baseMap=()=>has("m"+S.map)?S.map:"Green highway",mapName=()=>ef.map&&!swim()?ef.map:baseMap();
 const money=()=>Math.max(0,Math.floor((stats.earned||0)-owns().reduce((s,k)=>s+PRICE[k],0)));
 let asking="",shopNote="";
 /* first tap asks, second tap buys. Returns true when the item may be used now. */
@@ -255,7 +288,7 @@ const cleanName=v=>typeof v==="string"?[...v.replace(/[\u0000-\u001f\u007f-\u009
 function showName(){put("me",cleanName(S.name)||(window.claude?me&&me.name||"Player":boss?"Andrei GG":"Guest"));if(document.activeElement!==$("pname"))$("pname").value=cleanName(S.name)}
 function changeName(){S.name=cleanName($("pname").value);$("pname").value=S.name;$("pname").blur();save();showName();sendNow();if(typeof publishScore==="function")publishScore();put("namemsg",S.name?"Name changed to "+S.name+".":"Name reset.")}
 $("setname").onclick=changeName;$("pname").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")changeName()});
-let boss=false,vip=false,db=null,me=null,userApi=null,uid=null;
+let ef={},runCar=-1,boss=false,vip=false,db=null,me=null,userApi=null,uid=null;
 const god=()=>boss&&S.god,endless=()=>boss&&S.nitro,quick=()=>boss&&S.quick,online=()=>S.mode==="Online race";
 let stats={xp:0,km:0,runs:0,ts:0};
 try{Object.assign(stats,JSON.parse(localStorage.gr_stats||"{}"))}catch(e){}
@@ -459,7 +492,7 @@ function menu(){
  $("steps").replaceChildren(...["Mode","Road","Traffic","Ride"].map((n,i)=>{const b=document.createElement("button");b.textContent=`0${i+1} ${n}`;b.className=i===step?"on":"";b.onclick=()=>show("setup",i);return b}));
  for(let i=0;i<4;i++)$("st"+i).hidden=step!==i;$("next").hidden=step===3;$("start").hidden=step!==3;
  chips("modes",MODES.map((m,i)=>[card(m,BLURB[m],MCOL[i]),S.mode===m,()=>{if(S.mode!==m){S.mode=m;fresh()}step=1},"card"]));
- chips("maps",Object.keys(MAPS).map(m=>[card(m,MAPDESC[m],MAPS[m].obj==="highway"?"#b8ff3d":"#eafaff",tag("m"+m,mapName()===m?"SELECTED":"OWNED")),mapName()===m,()=>{const had=has("m"+m);if(buy("m"+m,m)){S.map=m;if(had)step=2}},"card"]));
+ chips("maps",Object.keys(MAPS).map(m=>[card(m,MAPDESC[m],MAPS[m].obj==="highway"?"#b8ff3d":"#eafaff",tag("m"+m,baseMap()===m?"SELECTED":"OWNED")),baseMap()===m,()=>{const had=has("m"+m);if(buy("m"+m,m)){S.map=m;if(had)step=2}},"card"]));
  chips("traffic",TRAFFIC.map(([n,d],i)=>[card(n,d,["#8fd3ff","#eafaff","#ffd36e","#ff7a6b"][i]),S.traffic===i,()=>{S.traffic=i;fresh();step=3},"card"]));
  chips("big",[["INSANE"+(S.insane?": on":": off"),S.insane,()=>{S.insane=!S.insane;fresh()}]]);
  $("summary").textContent=`${S.mode} · ${mapName()} · ${TRAFFIC[S.traffic][0]} traffic${S.insane?" · insane":""}`;
@@ -480,7 +513,7 @@ const ABIL=[
  {n:"Jump",t:1.3,cd:5},{n:"Slow-mo",t:5,cd:18},{n:"Ghost",t:6,cd:18},{n:"Blast",t:.6,cd:12},{n:"Magnet",t:8,cd:20}];
 function ability(i,k){
  const p=players[i];if(!boss||i!==0||state!=="play"||count>0||!p||p.cd[k]>0||(k===0&&p.on[0]>0))return;
- const A=ABIL[k];p.on[k]=A.t;p.cd[k]=quick()?0:A.cd;usedPower=true;say(A.n);beep(300+k*120);
+ const A=ABIL[k];p.on[k]=A.t;if(k===0)p.jt=0;p.cd[k]=quick()?0:A.cd;usedPower=true;say(A.n);beep(300+k*120);
  if(k===3){flash=.5;p.shake=1;boom(p.x,p.z+14,true);for(const c of traffic){const rel=c.z-p.z;if(!c.fly&&rel>-6&&rel<80){fling(c,c.x>p.x?1:-1);c.done[i]=true;p.score+=100}}
   for(const c of players[0].cops)c.gap=Math.min(150,c.gap+60)}
 }
@@ -495,7 +528,7 @@ let state="menu",players=[],traffic=[],keys={},msgT=0,showMap=true,clock=0;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),LANE=3.5,LANES=[-5.25,-1.75,1.75,5.25];
 const swim=()=>S.mode==="Swim",duel=()=>S.mode==="Duel";
 /* the owner-only car (always last in the list) falls back to Nexora for everyone else */
-const carIx=()=>CARS[S.car].owner?(duel()||!(boss||vip)?8:S.car):has("c"+S.car)?S.car:0;
+const carIx=()=>CARS[S.car].owner?(duel()||!(boss||vip)?8:S.car):has("c"+S.car)||state!=="menu"&&S.car===runCar?S.car:0;
 function car(){return swim()?{top:62,acc:6,grip:2.3,w:1.1,h:.6,len:2}:CARS[carIx()]}
 function reset(){
  clock=0;parts=[];debris=[];ramps=[];meteors=[];flash=0;count=0;const mk=(x,color)=>({x,z:0,v:swim()?3:20,score:0,combo:1,best:1,ct:0,nos:1,flash:0,beacon:0,yaw:0,paid:0,sx:0,cx:null,inv:0,on:[0,0,0,0,0],shake:0,lean:0,spin:0,fcd:0,bcd:0,cd:[0,0,0,0,0],air:0,flip:0,boost:false,brake:false,color,bust:0});
@@ -517,9 +550,11 @@ function spawn(z,x,keep){
    and both the old and new path lane stay empty, so there is always a way through. */
 let path=2,rowZ=0;
 const fast=()=>car().owner&&players[0]?Math.max(0,players[0].v-90):0;
-const rowGap=()=>{const t=online()?1:S.traffic;return[54,44,38,33][t]*(S.insane?.85:1)*(1+fast()/38)*(ev.type==="RUSH HOUR"?.7:1)};
+const trafficNow=()=>ef.traffic==="chaos"&&!swim()?3:online()?1:S.traffic;
+const rowGap=()=>{const t=trafficNow();return[54,44,38,33][t]*(S.insane?.85:1)*(1+fast()/38)*(ev.type==="RUSH HOUR"?.7:1)};
 function spawnRow(z){
- const t=online()?1:S.traffic,old=path,r=Math.random(),sw=swim();
+ if(ef.traffic==="empty"&&!swim()){rowZ=z;return}
+ const t=trafficNow(),old=path,r=Math.random(),sw=swim();
  path=clamp(path+(r<.32?-1:r<.64?1:0),0,3);
  const keep=[...new Set([old,path])],open=[0,1,2,3].filter(i=>!keep.includes(i)).sort(()=>Math.random()-.5);
  const wall=!sw&&!online()&&z>250&&z-lastWall>380&&Math.random()<.2;
@@ -600,7 +635,7 @@ function radioMenu(){
 }
 function beep(f){if(!ac||!S.sound)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}
 
-function start(){goalNote="";if(online()&&!net.starting)S.mode="Free roam";net.starting=false;audio();reset();state="play";$("menu").hidden=true;screen="home";keys={};document.activeElement.blur();usedPower=boss&&(S.god||S.nitro||S.quick||!!car().owner);stats.runs++;if(["Rival race","Score rush","Duel","Online race"].includes(S.mode)){count=3;say("3")}else say(S.insane?"INSANE":S.mode);preview=false;if(S.radio&&S.sound)setTimeout(()=>{if(state==="play"&&count<=0)say("♪ "+trackName())},1900)}
+function start(){goalNote="";runCar=S.car;if(online()&&!net.starting)S.mode="Free roam";net.starting=false;audio();reset();state="play";$("menu").hidden=true;screen="home";keys={};document.activeElement.blur();usedPower=boss&&(S.god||S.nitro||S.quick||!!car().owner);stats.runs++;if(["Rival race","Score rush","Duel","Online race"].includes(S.mode)){count=3;say("3")}else say(S.insane?"INSANE":S.mode);preview=false;if(S.radio&&S.sound)setTimeout(()=>{if(state==="play"&&count<=0)say("♪ "+trackName())},1900)}
 function pause(){if(state!=="play")return;state="paused";save();publishScore();$("menu").hidden=false;show("home")}
 function resume(){audio();state="play";$("menu").hidden=true;keys={};document.activeElement.blur()}
 function end(t){state="over";parts=[];debris=[];if(!duel())goalsCheck();if(!duel()){const r=rec[S.mode]=rec[S.mode]||{},sc=Math.round(players[0].score);if(sc>(r.score||0)){r.score=sc;r.pw=usedPower}}save();publishScore();$("menu").hidden=false;const p=players[0],two=duel(),title=t==="Crashed"?"Wrecked":t==="Busted"?"Busted":two?"Winner":"Finish";
@@ -646,19 +681,19 @@ function touchHud(live,p){
 }
 function drive(p,i,dt){
  const C=car(),top=C.top/3.6*(S.insane?1.35:1);
- if(endless()&&i===0)p.nos=1;
+ if(endless()&&i===0||ef.nitro)p.nos=1;
  p.boost=input(i,"nos")&&p.nos>.01;p.brake=input(i,"brake");
  const max=p.boost?top*1.25:top;
  if(p.brake)p.boost=false;
  if((input(i,"gas")||p.boost)&&!p.brake)p.v+=C.acc*(S.insane?1.5:1)*(p.boost?1.8:1)*Math.max(0,1-p.v/max)*dt*1.4;else p.v-=(swim()?1:4)*dt;
  if(p.brake){const grip=fitted("brakes");p.v-=(swim()?8:(grip?70:30)*(C.brk||1))*dt;if(grip&&!swim()&&p.v>15)for(const k of[-1,1])emit(p.x+k*C.w*.5,.35,p.z-C.len*.3,1,{color:"#ff9a2e",life:.3,spread:1.5,up:2.5,size:.3,g:14,vz:p.v*.7})}
  if(p.v>max)p.v-=20*dt;
- if(p.boost&&!(endless()&&i===0))p.nos=Math.max(0,p.nos-.3*dt);
- const steer=(input(i,"right")?1:0)-(input(i,"left")?1:0),drift=input(i,"drift")&&steer&&p.v>(swim()?3:15);if(i===0)sway.d=drift;
+ if(p.boost&&!(endless()&&i===0||ef.nitro))p.nos=Math.max(0,p.nos-.3*dt);
+ const steer=(input(i,"right")?1:0)-(input(i,"left")?1:0),drift=input(i,"drift")&&steer&&p.v>(swim()?3:ef.drift?8:15);if(i===0)sway.d=drift;
  p.sx+=(steer-p.sx)*(1-Math.exp(-dt*(steer?4.2:5.5)));
- p.yaw+=(p.sx*(drift?.95:.1)-p.yaw)*(1-Math.exp(-dt*(drift?6:4.5)));
- p.x+=p.sx*C.grip*(drift?1.6:1)*Math.min(1,p.v/(swim()?4:20))*5.6*dt;
- if(drift){p.v-=(swim()?.5:5)*dt;p.score+=80*dt*p.combo;p.nos=Math.min(1,p.nos+.15*dt)}
+ p.yaw+=(p.sx*(drift?(ef.drift?1.5:.95):.1)-p.yaw)*(1-Math.exp(-dt*(drift?6:4.5)));
+ p.x+=p.sx*C.grip*(drift?(ef.drift?2.1:1.6):1)*Math.min(1,p.v/(swim()?4:20))*5.6*dt;
+ if(drift){p.v-=(swim()?.5:5)*dt;p.score+=80*dt*p.combo*(ef.drift?5:1);p.nos=Math.min(1,p.nos+.15*dt)}
  if(Math.abs(p.x)>6.4){p.x=Math.sign(p.x)*6.4;if(p.v>8&&p.air<.3){p.shake=Math.max(p.shake,.35);emit(p.x*1.15,.5,p.z,2,{color:swim()?"#ffffff":"#ffc45a",life:.4,spread:3,up:5,size:.35,g:18,vz:p.v*.6})}p.v-=(swim()?1:14)*dt}
  p.lean+=(-steer*Math.min(1,p.v/30)*(drift?.2:.055)-p.lean)*(1-Math.exp(-dt*4));p.shake=Math.max(0,p.shake-dt*2.2);
  const rear=p.z-C.len*.5;
@@ -675,7 +710,7 @@ function drive(p,i,dt){
  p.v=Math.max(0,p.v);p.z+=p.v*dt;p.score+=p.v*dt*(swim()?4:.5)*p.combo;
  p.ct-=dt;if(p.ct<=0)p.combo=1;
  for(let k=0;k<5;k++){p.on[k]=Math.max(0,p.on[k]-dt);p.cd[k]=Math.max(0,p.cd[k]-dt)}
- p.air=p.on[0]>0?Math.sin((1-p.on[0]/ABIL[0].t)*Math.PI)*(swim()?2:3.6):0;
+ p.air=p.on[0]>0?Math.sin((1-p.on[0]/(p.jt||ABIL[0].t))*Math.PI)*(swim()?2:p.jt>2?7:3.6):0;
  p.flash=Math.max(0,p.flash-dt);p.beacon=Math.max(0,p.beacon-dt);p.fcd=Math.max(0,p.fcd-dt);p.bcd=Math.max(0,p.bcd-dt);p.inv=Math.max(0,p.inv-dt);
 }
 function fxStep(dt){
@@ -687,8 +722,8 @@ function wild(dt){
  const lead=players.reduce((a,b)=>a.z>b.z?a:b);
  if(!swim()&&(!ramps.length||ramps[ramps.length-1].z<lead.z+120))ramps.push({x:LANES[Math.random()*4|0],z:lead.z+rnd(220,340),used:[]});
  ramps=ramps.filter(r=>r.z>players[0].z-60);
- for(const r of ramps)players.forEach((p,i)=>{if(!r.used[i]&&Math.abs(r.z-p.z)<4+p.v*dt&&Math.abs(r.x-p.x)<2&&p.air<.5){r.used[i]=true;p.on[0]=ABIL[0].t;p.score+=1000;say("STUNT +1000");noise(.3,.12,2500)}});
- if(Math.random()<dt*.45&&meteors.length<3)meteors.push({x:(Math.random()<.5?-1:1)*rnd(2,24),z:lead.z+rnd(60,190),y:70});
+ for(const r of ramps)players.forEach((p,i)=>{if(!r.used[i]&&Math.abs(r.z-p.z)<4+p.v*dt&&Math.abs(r.x-p.x)<2&&p.air<.5){r.used[i]=true;p.on[0]=p.jt=ef.moon?3:ABIL[0].t;p.score+=1000;say("STUNT +1000");noise(.3,.12,2500)}});
+ if(S.insane&&Math.random()<dt*.45&&meteors.length<3)meteors.push({x:(Math.random()<.5?-1:1)*rnd(2,24),z:lead.z+rnd(60,190),y:70});
  for(const m of meteors){m.y-=48*dt;emit(m.x,m.y,m.z,S.chrome?1:3,{color:"#ff7a2e",life:.5,spread:1,up:1,size:2,grow:2});
   if(m.y<=0){boom(m.x,m.z,true);for(const c of traffic)if(!c.fly&&Math.abs(c.z-m.z)<10&&Math.abs(c.x-m.x)<9)fling(c,c.x>m.x?1:-1);for(const p of players){const d=Math.hypot(p.x-m.x,p.z-m.z);if(d<60)p.shake=Math.max(p.shake,1-d/60)}}}
  meteors=meteors.filter(m=>m.y>0);
@@ -745,7 +780,7 @@ function racers(p,dt){
 function update(dt){
  fxStep(dt);
  if(count>0){const was=Math.ceil(count);count-=dt;if(count<=0){say("GO!");beep(880)}else if(Math.ceil(count)!==was){say(String(Math.ceil(count)));beep(440)}return}
- clock+=dt;const C=car();if(C.owner||god()||endless()||quick())usedPower=true;if(S.insane)wild(dt);
+ clock+=dt;const C=car();if(C.owner||god()||endless()||quick()||ef.nitro||ef.moon)usedPower=true;if(S.insane||ef.moon&&!swim())wild(dt);
  const prev=players.map(p=>p.z),front0=Math.max(...prev);players.forEach((p,i)=>drive(p,i,dt));
  for(const p of players)if(p.flash||p.beacon)clearLane(p);
  follow(dt,players.some(p=>p.on[1]>0)?.35:1);
@@ -758,7 +793,7 @@ function update(dt){
   else{const d=a.x<=b.x?1:-1,m=(a.x+b.x)/2;a.x=clamp(m-d*C.w*.47,-6.4,6.4);b.x=clamp(a.x+d*C.w*.93,-6.4,6.4)}}}
  for(const c of traffic){
   const cz=c.z,slow=players.some(p=>p.on[1]>0)?.35:1;c.z+=c.v*dt*slow;
-  if(c.fly){const f=c.fly;f.vy-=22*dt*slow;f.y+=f.vy*dt*slow;c.x+=f.vx*dt*slow;c.tx=c.x;if(f.y<1.6&&traffic.some(o=>o!==c&&!o.fly&&Math.abs(o.z-c.z)<long(o,c)&&Math.abs(o.x-c.x)<wide(o,c)))f.vy=Math.max(f.vy,7);f.roll+=f.spin*dt*slow;f.yaw+=f.spin*.5*dt*slow;if(f.y<=0){f.y=0;if(f.vy<-4){f.vy*=-.35;f.spin*=.5;f.vx*=.6;emit(c.x,.3,c.z,8,{color:"#ffc45a",life:.5,spread:5,up:5,size:.4,g:18})}else{c.gone=true;if(S.insane)boom(c.x,c.z)}}continue}
+  if(c.fly){const f=c.fly;f.vy-=(ef.moon?6:22)*dt*slow;f.y+=f.vy*dt*slow;c.x+=f.vx*dt*slow;c.tx=c.x;if(f.y<1.6&&traffic.some(o=>o!==c&&!o.fly&&Math.abs(o.z-c.z)<long(o,c)&&Math.abs(o.x-c.x)<wide(o,c)))f.vy=Math.max(f.vy,7);f.roll+=f.spin*dt*slow;f.yaw+=f.spin*.5*dt*slow;if(f.y<=0){f.y=0;if(f.vy<-4){f.vy*=-.35;f.spin*=.5;f.vx*=.6;emit(c.x,.3,c.z,8,{color:"#ffc45a",life:.5,spread:5,up:5,size:.4,g:18})}else{c.gone=true;if(S.insane)boom(c.x,c.z)}}continue}
   for(let i=0;i<players.length;i++){
    const p=players[i],rel=c.z-p.z,before=cz-prev[i];
       const dx=Math.abs(c.x-p.x),hit=(c.w+C.w)/2*.92;
@@ -770,7 +805,7 @@ function update(dt){
     if(god()&&i===0){if(!S.insane){say("Bump");p.v*=.85}}else{shove(p,c,before,slow);boom(p.x,p.z,true);crash(c,i);return}
    }
    if(!c.done[i]&&before>0&&rel<=0){c.done[i]=true;
-    if(dx<hit+(p.on[4]>0?9:1.5)){if(i===0&&!duel()&&!usedPower){stats.nm=num(stats.nm)+1;today().nm++}p.combo=Math.min(20,p.combo+1);p.best=Math.max(p.best,p.combo);p.ct=5;p.score+=50*p.combo*(ev.type==="FRENZY"?3:1);p.nos=Math.min(1,p.nos+(ev.type==="RUSH HOUR"?.4:.18));say("Near miss x"+p.combo);beep(500+p.combo*40);if(c.gold&&i===0&&!usedPower){c.gold=false;c.color="#c9ced8";stats.gold=num(stats.gold)+1;stats.earned=(stats.earned||0)+10;p.cash=(p.cash||0)+10;p.score+=2000;say("GOLDEN CAR +€10 +2000");beep(1300)}}}
+    if(dx<hit+(p.on[4]>0?9:1.5)){if(i===0&&!duel()&&!usedPower){stats.nm=num(stats.nm)+1;today().nm++}p.combo=Math.min(20,p.combo+1);p.best=Math.max(p.best,p.combo);p.ct=5;p.score+=50*p.combo*(ev.type==="FRENZY"?3:1);p.nos=Math.min(1,p.nos+(ev.type==="RUSH HOUR"?.4:.18));say("Near miss x"+p.combo);beep(500+p.combo*40);if(c.gold&&i===0&&!usedPower){c.gold=false;c.color="#c9ced8";stats.gold=num(stats.gold)+1;const g=10*(ef.money||1);stats.earned=(stats.earned||0)+g;p.cash=(p.cash||0)+g;p.score+=2000;say("GOLDEN CAR +€"+g+" +2000");beep(1300)}}}
   }
   c.hurry=Math.max(0,(c.hurry||0)-dt);const side=c.hurry?11:3.2;c.vx=(c.vx||0)+(clamp((c.tx-c.x)*(c.hurry?5:1.8),-side,side)-(c.vx||0))*Math.min(1,dt*slow*(c.hurry?10:3.5));c.x+=c.vx*dt*slow;
   if(!c.wall&&!c.fly&&c.z-front0>(swim()?25:40)){
@@ -794,7 +829,7 @@ function update(dt){
   if(p.bust>=1){if(god()){p.bust=0;p.cops.forEach((c,i)=>c.gap=50+i*10);say("Slipped away")}else{end("Busted");return}}
  }
  racers(p,dt);
- if(!duel()){const r=rec[S.mode]=rec[S.mode]||{},sc=Math.round(p.score);if(sc>(r.score||0)){r.score=sc;r.pw=usedPower}r.combo=Math.max(r.combo||0,p.best);stats.km+=p.v*dt/1000;const gained=Math.max(0,p.score-p.paid),dz=Math.max(0,p.z-(p.pz||0)),gain=dz/80*(ev.type==="GOLD RUSH"?2:1);stats.xp+=gained;stats.earned=(stats.earned||0)+gain;p.cash=(p.cash||0)+gain;p.paid=p.score;p.pz=p.z;
+ if(!duel()){const r=rec[S.mode]=rec[S.mode]||{},sc=Math.round(p.score);if(sc>(r.score||0)){r.score=sc;r.pw=usedPower}r.combo=Math.max(r.combo||0,p.best);stats.km+=p.v*dt/1000;const gained=Math.max(0,p.score-p.paid),dz=Math.max(0,p.z-(p.pz||0)),gain=dz/80*(ev.type==="GOLD RUSH"?2:1)*(ef.money||1);stats.xp+=gained;stats.earned=(stats.earned||0)+gain;p.cash=(p.cash||0)+gain;p.paid=p.score;p.pz=p.z;
   if(!usedPower){const d=today();stats.spd=Math.max(num(stats.spd),p.v*3.6);stats.cmb=Math.max(num(stats.cmb),p.best);d.m+=dz;d.cb=Math.max(d.cb,p.combo);if(swim())stats.swm=Math.max(num(stats.swm),p.z);else stats.best=Math.max(num(stats.best),p.score)}
   const k1=Math.floor(p.z/1000);if(k1>(p.kmDone||0)&&!swim()){p.kmDone=k1;p.score+=200*k1;say(k1+" km! +"+200*k1)}
   goalT-=dt;if(goalT<=0){goalT=1;goalsCheck()}}
@@ -1647,7 +1682,7 @@ function fill(id,v){v=Math.round(clamp(v,0,1)*100)/100;if(bars[id]!==v){bars[id]
 function dial(kmh,gear,rpm){
  put("spd",String(Math.round(kmh)));$("spd").classList.toggle("k4",kmh>=999.5);put("gearn",swim()?"–":kmh<1?"N":String(gear));put("rpm",rpm.toFixed(1));put("unit",swim()?"km/h swim":"km/h");
  const n=Math.round(rpm/7*24);if(n!==segN){segN=n;segs.forEach((e,i)=>e.classList.toggle("l",i<n))}
- const p=players[0];fill("nosfill",p.nos);put("nostxt",endless()?"∞":Math.round(p.nos*100)+"%");
+ const p=players[0];fill("nosfill",p.nos);put("nostxt",endless()||ef.nitro?"∞":Math.round(p.nos*100)+"%");
  for(const[row,id,tx,on,t,cd,key]of[["flrow","flfill","fltxt",fitted("beams"),p.flash,p.fcd,"L"],["bcrow","bcfill","bctxt",fitted("beacon"),p.beacon,p.bcd,"B"]]){$(row).hidden=!on||swim();fill(id,t>0?t/15:cd>0?1-cd/60:1);put(tx,t>0?Math.ceil(t)+" s":cd>0?"wait "+Math.ceil(cd):"ready · "+key)}
 }
 const put=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
@@ -1685,31 +1720,25 @@ function loop(t){requestAnimationFrame(loop);
  draw();overlay();if(!S.chrome||frame%3===0||state!=="play")hud()}
 if(!gl){$("tag").textContent="This browser cannot show 3D graphics (WebGL is off).";$("start").disabled=$("play").disabled=true}else initGL();
 cv.addEventListener("webglcontextlost",e=>{e.preventDefault();pause()});cv.addEventListener("webglcontextrestored",()=>initGL());
-/* owner code: only its fingerprint (hash) is stored in this file, never the code itself */
-const OWNER_HASH="cd1454f84d2575fa120d30fc1c86b29bbed95adc03db75f61a9da3c02da113e9";
-const tidy=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,"");
-async function matches(v,hash){try{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(tidy(v)));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")===hash}catch(e){return false}}
-const isOwnerCode=v=>matches(v,OWNER_HASH);
+/* codes: only a fingerprint (hash) of the secret car code is stored here, never the code itself */
 function setOwner(on){
- boss=on;if(!on){ownerKey=null;net.proof=null}net.sig="";$("ownin").hidden=on;$("ownout").hidden=!on;$("vzbox").hidden=on;role(on?"OWNER":"PLAYER");
+ boss=on;if(!on){ownerKey=null;net.proof=null}net.sig="";$("vzbox").hidden=on;$("ownhome").hidden=!on;$("ownopen").textContent=on?"♛ Open owner panel":"♛ Owner code";role(on?"OWNER":"PLAYER");
  if(!on)endRun();menu()}
 /* locking in the middle of a run ends that run, so nothing carries over */
 function endRun(){if(state!=="menu"){state="menu";reset();screen="settings";$("resume").hidden=true}}
 /* owner tag: other players check a signature that only a device unlocked with the owner code can make */
-const TAG_PUB="BF+TMD3rQpqMBI30kFiz0iv3si3rLwI74PUAkh6GJHS4ix0Kn0qT4CD+OUUBD6u4ql9ekJ1reF4PB9D9pAxB/ds=",TAG_SALT="WJlho3Vc9hiYTpHHKFvgOg==",TAG_IV="uTpeLkJRJd48xd1f",TAG_KEY="Cep2i1+pBnTr4i4JiBwBU5fwotw44C/jzCgAfL2Q7Ex0RvVnMQ/vtpRfC8rrJYT9IbJoxUvo3f5/vT+GalnWEjUMwgjCDziOJvdx8OGPM7uF2sdfIHo/GXl5DpupaksNPqg9Bn7nv8SCi8sSFhO49KOsrSUcBSE721EiecujaTE9j87zmqsHBuYzlfkYbdOIR9nw00U/c0WJmQ==";
 const bytes=v=>Uint8Array.from(atob(v),c=>c.charCodeAt(0)),EC={name:"ECDSA",hash:"SHA-256"},CURVE={name:"ECDSA",namedCurve:"P-256"};
 let ownerKey=null,stamping=false,tagPub=null;const seenTags=new Map();
-async function loadOwnerKey(v){try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(tidy(v)),"PBKDF2",false,["deriveKey"]),aes=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(TAG_SALT),iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]),raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(TAG_IV)},aes,bytes(TAG_KEY));ownerKey=await crypto.subtle.importKey("pkcs8",raw,CURVE,false,["sign"])}catch(e){ownerKey=null}}
 /* the signature names this room and this player, so nobody else can reuse it */
 const tagText=(room,id,t)=>new TextEncoder().encode(["rr-owner",room,id,t].join("|"));
 const myId=()=>{const q=peersNow().find(q=>q.sameTab);return q&&q.peer};
 async function stamp(){
- const room=net.room,code=net.code,id=myId();if(!boss||!ownerKey||!room||!id||stamping||net.proof&&net.proof.code===code&&net.proof.id===id)return;
+ const room=net.room,code=net.code,id=myId();if(!boss||S.showTag===false||!ownerKey||!room||!id||stamping||net.proof&&net.proof.code===code&&net.proof.id===id)return;
  stamping=true;try{const t=Date.now(),s=await crypto.subtle.sign(EC,ownerKey,tagText(code,id,t));if(boss&&net.room===room){net.proof={code,id,own:[t,btoa(String.fromCharCode(...new Uint8Array(s)))]};sendNow();net.sig="";renderRoom()}}catch(e){}stamping=false}
 function isOwnerPeer(q){
- const own=q.presence&&q.presence.own;if(!Array.isArray(own)||typeof own[1]!=="string"||own[1].length!==88||!Number.isFinite(own[0])||Math.abs(Date.now()-own[0])>864e5)return false;
+ const own=q.presence&&q.presence.own;if(!tagPub||!Array.isArray(own)||typeof own[1]!=="string"||own[1].length!==88||!Number.isFinite(own[0])||Math.abs(Date.now()-own[0])>864e5)return false;
  const key=[net.code,q.peer,own[0],own[1]].join("|");
- if(!seenTags.has(key)){if(seenTags.size>50)seenTags.clear();seenTags.set(key,false);(async()=>{try{tagPub=tagPub||await crypto.subtle.importKey("raw",bytes(TAG_PUB),CURVE,false,["verify"]);if(await crypto.subtle.verify(EC,tagPub,bytes(own[1]),tagText(net.code,q.peer,own[0]))){seenTags.set(key,true);net.sig="";renderRoom()}}catch(e){}})()}
+ if(!seenTags.has(key)){if(seenTags.size>50)seenTags.clear();seenTags.set(key,false);(async()=>{try{if(await crypto.subtle.verify(EC,tagPub,bytes(own[1]),tagText(net.code,q.peer,own[0]))){seenTags.set(key,true);net.sig="";renderRoom()}}catch(e){}})()}
  return seenTags.get(key)}
 /* second code: unlocks only the Vortex Zero, never any owner power */
 const CAR_HASH="9a5d264d08ffcddd275345a454db465cd4173896a5fa228bc24b9ae5a23ab300";
@@ -1718,16 +1747,150 @@ async function unlockCar(){if(await matches($("vcode").value,CAR_HASH)){try{loca
 $("vzunlock").onclick=unlockCar;$("vcode").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")unlockCar()});
 $("vzlock").onclick=()=>{try{localStorage.removeItem("gr_vz")}catch(e){}put("vzmsg","Removed.");setVip(false)};
 /* if a code is locked in another tab, lock this one too */
-addEventListener("storage",e=>{if((e.key==="gr_owner"||e.key===null)&&!e.newValue&&boss)setOwner(false);if((e.key==="gr_vz"||e.key===null)&&!e.newValue&&vip)setVip(false)});
-async function unlock(){const v=$("ocode").value;if(await isOwnerCode(v)){try{localStorage.gr_owner=tidy(v)}catch(e){}$("ocode").value="";await loadOwnerKey(v);put("ownmsg","Unlocked.");setOwner(true)}else put("ownmsg","That code is not right.")}
-$("unlock").onclick=unlock;$("ocode").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")unlock()});
-$("lock").onclick=()=>{try{localStorage.removeItem("gr_owner")}catch(e){}put("ownmsg","Locked.");setOwner(false)};
+addEventListener("storage",e=>{if((e.key==="gr_vz"||e.key===null)&&!e.newValue&&vip)setVip(false)});
 /* full screen button: hidden when the browser cannot do it or the installed app already fills the screen */
 const fsSync=()=>{$("fsbtn").hidden=!document.documentElement.requestFullscreen||matchMedia("(display-mode: fullscreen)").matches&&!document.fullscreenElement;$("fsbtn").textContent=document.fullscreenElement?"Exit full screen":"Full screen"};
 $("fsbtn").onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:"hide"})).catch(()=>{})};
 document.addEventListener("fullscreenchange",()=>{fsSync();size()});fsSync();
+/* ===== owner panel and global events (Firebase) ===== */
+const FB={apiKey:"AIzaSyB7z1faBRGvFThGMBKckR-8WMqb0xhYNPg",authDomain:"race-runners.firebaseapp.com",databaseURL:"https://race-runners-default-rtdb.europe-west1.firebasedatabase.app",projectId:"race-runners",storageBucket:"race-runners.firebasestorage.app",messagingSenderId:"1078051714137",appId:"1:1078051714137:web:0fea86950348ef42c96d48"};
+/* the password of this account IS the owner code. It lives in Firebase only, never in this file. */
+const OWNER_MAIL="owner@racerunners.game",OWNER_UID="bfNc1zaMjGgS9jNnHmhNtyPvJi72";
+let F=null,fbState="loading",skew=0,cur=null,tab="events",slots=[],hist=[],onlineN=0,ownerSubs=[],draft={name:"",mins:5,fx:{}},note="";
+const now=()=>Date.now()+skew,MAPFX=["Golden hour","Night city","Rain city"];
+const FXLIST=[["money",2,"💰 2× money"],["money",5,"💰 5× money"],["nitro",1,"🔥 Nitro party"],["map","Rain city","⛈ Storm"],["map","Golden hour","🌇 Golden hour"],["map","Night city","🌙 Night fall"],["traffic","chaos","🚧 Traffic chaos"],["traffic","empty","🛣 Empty road"],["drift",1,"🌀 Drift madness"],["moon",1,"🪐 Low gravity"],["cars",1,"🏎 Supercar hour"]];
+const cleanFx=f=>{const o={};for(const[k,v]of FXLIST)if(f&&(f[k]===v||v===1&&f[k]))o[k]=v;return o};
+const fxText=f=>FXLIST.filter(([k,v])=>f[k]===v).map(x=>x[2]).join(" · ");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),short=(s,n)=>typeof s==="string"?s.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g," ").slice(0,n).trim():"";
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return(s/60|0)+":"+String(s%60).padStart(2,"0")};
+async function fbStart(){
+ if(F)return;fbState="loading";
+ try{
+  const base="https://www.gstatic.com/firebasejs/10.14.1/firebase-",[a,d,u]=await Promise.all(["app","database","auth"].map(n=>import(base+n+".js")));
+  if(F)return;const app=a.initializeApp(FB),dbx=d.getDatabase(app),auth=u.getAuth(app);
+  F={d,u,auth,at:p=>d.ref(dbx,p)};fbState="ok";
+  d.onValue(F.at(".info/serverTimeOffset"),s=>skew=s.val()||0);
+  const me2=d.push(F.at("online"));
+  d.onValue(F.at(".info/connected"),s=>{if(s.val()===true)d.onDisconnect(me2).remove().then(()=>d.set(me2,true)).catch(()=>{})});
+  d.onValue(F.at("events/current"),s=>{const v=s.val();cur=v&&Number.isFinite(v.start)&&Number.isFinite(v.end)?{id:String(v.id),name:short(v.name,30)||"Event",fx:cleanFx(v.fx),start:v.start,end:Math.min(v.end,v.start+36e5)}:null;evTick();drawPanel()},()=>{});
+  d.onValue(F.at("message/current"),s=>{const v=s.val();if(v&&short(v.text,80)&&Number.isFinite(v.at))setTimeout(()=>goldMsg(short(v.text,80),String(v.id),v.at),150)},()=>{});
+  d.onValue(F.at("message/pub"),async s=>{try{tagPub=s.val()?await crypto.subtle.importKey("raw",bytes(s.val()),CURVE,false,["verify"]):null}catch(e){tagPub=null}seenTags.clear();net.sig=""},()=>{});
+  u.onAuthStateChanged(auth,user=>{const on=!!user&&user.uid===OWNER_UID;if(on){setOwner(true);ownerData()}else{ownerSubs.forEach(f=>f());ownerSubs=[];slots=[];hist=[];if(boss&&!(me&&me.isOwner))setOwner(false)}drawPanel()});
+ }catch(e){fbState="off"}
+ drawPanel();
+}
+addEventListener("online",fbStart);
+async function ownerData(){
+ const d=F.d;ownerSubs.forEach(f=>f());
+ ownerSubs=[d.onValue(F.at("owner/slots"),s=>{const v=s.val()||{};slots=[0,1,2,3,4,5].map(i=>v[i]?{name:short(v[i].name,30),mins:[1,5,10].includes(v[i].mins)?v[i].mins:5,fx:cleanFx(v[i].fx)}:null);drawPanel()},()=>{}),
+  d.onValue(F.at("owner/history"),s=>{const v=s.val()||{};hist=Object.keys(v).sort().reverse().map(k=>({key:k,...v[k]}));drawPanel()},()=>{}),
+  d.onValue(F.at("online"),s=>{onlineN=Object.keys(s.val()||{}).length;const e=$("own-n");if(e)e.textContent=onlineN},()=>{})];
+ /* key pair for the gold OWNER tag in online races */
+ try{
+  let k=(await d.get(F.at("owner/tagKey"))).val();
+  if(!k){const p=await crypto.subtle.generateKey(CURVE,true,["sign","verify"]);k={priv:JSON.stringify(await crypto.subtle.exportKey("jwk",p.privateKey)),pub:btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",p.publicKey))))};await d.set(F.at("owner/tagKey"),k)}
+  ownerKey=await crypto.subtle.importKey("jwk",JSON.parse(k.priv),CURVE,false,["sign"]);await d.set(F.at("message/pub"),k.pub);
+ }catch(e){ownerKey=null}
+}
+function say2(t){note=t;drawPanel()}
+const failed=()=>say2("That did not send. Check your internet and the Firebase rules.");
+function log(text){if(!F)return;F.d.set(F.at("owner/history/"+Math.round(now())),{text,at:Math.round(now())}).catch(()=>{});hist.slice(29).forEach(h=>F.d.remove(F.at("owner/history/"+h.key)).catch(()=>{}))}
+function launch(e){
+ if(!F||!boss)return;const fx=cleanFx(e.fx);if(!Object.keys(fx).length){say2("Tick at least one effect first.");return}
+ const name=short(e.name,30)||"Owner event",start=Math.round(now())+3000;
+ F.d.set(F.at("events/current"),{id:String(start),name,fx,start,end:start+e.mins*6e4}).then(()=>{log(`Event: ${name} (${e.mins} min) · ${fxText(fx)}`);say2(name+" is starting for everyone.")},failed);
+}
+function stopAll(){if(!F||!boss)return;F.d.remove(F.at("events/current")).then(()=>{log("Stopped all events");say2("All events stopped.")},failed)}
+function sendGold(){
+ const el=$("own-msg"),text=short(el.value,80);if(!F||!boss||!text)return;const at=Math.round(now());
+ F.d.set(F.at("message/current"),{id:String(at),text,at}).then(()=>{log("Message: "+text);el.value="";say2("Sent to everyone.")},failed);
+}
+/* the gold announcement */
+let lastMsg="",msgOff=0;try{lastMsg=localStorage.gr_msg||""}catch(e){}
+function goldMsg(text,id,at){
+ if(id===lastMsg||now()-at>30000)return;lastMsg=id;try{localStorage.gr_msg=id}catch(e){}
+ const m=$("gmsg");m.hidden=true;void m.offsetWidth;$("gmsg-t").textContent=text;
+ $("gmsg-s").innerHTML=calm?"":Array.from({length:34},()=>`<i style="left:${rnd(0,100).toFixed(1)}%;top:${rnd(-15,115).toFixed(1)}%;font-size:${rnd(8,22).toFixed(0)}px;animation-delay:${rnd(0,2).toFixed(2)}s">✦</i>`).join("");
+ m.hidden=false;audio();beep(880);setTimeout(()=>beep(1175),140);setTimeout(()=>beep(1568),280);clearTimeout(msgOff);msgOff=setTimeout(()=>m.hidden=true,8000);
+}
+/* events: 3 second countdown, then the effects, until the timer runs out */
+let lastN=0,wasId="",wasFx="{}";
+function retraffic(){if(state!=="play"&&state!=="paused"||swim()||!players[0])return;const lead=Math.max(...players.map(p=>p.z));traffic=traffic.filter(c=>c.z<lead+90);rowZ=lead+90}
+function evTick(){
+ const t=now(),live=!!cur&&t>=cur.start&&t<cur.end,soon=!!cur&&t<cur.start&&cur.start-t<4500,n=soon?Math.min(3,Math.ceil((cur.start-t)/1000)):0;
+ const next=live?cur.fx:{},sig=JSON.stringify(next);
+ const cd=$("gcount");cd.hidden=!n;
+ if(n&&n!==lastN){cd.innerHTML=`<small>${esc(cur.name)}</small><b>${n}</b>`;beep(440)}lastN=n;
+ if(live&&wasId!==cur.id){wasId=cur.id;say(cur.name+"!");msgT=1.6;beep(1200)}
+ if(sig!==wasFx){const old=ef;ef=next;wasFx=sig;if(old.traffic!==ef.traffic)retraffic();if(!ef.moon&&!S.insane)ramps=[];if(state!=="play")menu()}
+ const b=$("gevent");b.hidden=!live;if(live){const x=`♛ ${cur.name} · ${mmss(cur.end-t)}`;if(b.firstChild.textContent!==x)b.firstChild.textContent=x;const y=fxText(cur.fx);if(b.lastChild.textContent!==y)b.lastChild.textContent=y}
+ const left=$("own-left");if(left)left.textContent=live?`Running now: ${cur.name}, ${mmss(cur.end-t)} left`:soon?"Starting: "+cur.name:"No event running";
+}
+setInterval(evTick,100);
+/* ----- panel ----- */
+function openPanel(){if(state==="play")pause();note="";$("own").hidden=false;$("own").scrollTop=0;if(!F)fbStart();drawPanel(true)}
+const closePanel=()=>{$("own").hidden=true;menu()};
+async function unlock(){
+ const el=$("ocode"),code=el.value.trim();if(!code)return;if(!F){say2("Still connecting. Try again in a moment.");fbStart();return}
+ say2("Checking…");
+ try{await F.u.signInWithEmailAndPassword(F.auth,OWNER_MAIL,code);el.value="";tab="events";say2("")}
+ catch(e){const c=String(e&&e.code);say2(c.includes("too-many")?"Too many tries. Wait a few minutes.":c.includes("network")?"No internet connection.":"That code is not right.")}
+}
+function lockOwner(){try{localStorage.removeItem("gr_owner")}catch(e){}if(F)F.u.signOut(F.auth);say2("Locked.")}
+const PERKS=()=>[["vz","Vortex Zero",S.car===10],["god","God mode",S.god],["nitro","Endless nitro",S.nitro],["quick","Instant recharge",S.quick],["showTag","OWNER name tag online",S.showTag!==false],["insane","Insane mode",S.insane]];
+function perk(k){
+ if(k==="vz")S.car=S.car===10?8:10;else if(k==="showTag"){S.showTag=S.showTag===false;net.proof=null;net.sig=""}else{S[k]=!S[k];if(k==="insane"&&state==="menu")reset()}
+ save();menu();drawPanel();
+}
+let shown="";
+function drawPanel(force){
+ const root=$("own");if(root.hidden)return;
+ const key=boss?"in:"+tab:"out:"+fbState,act=document.activeElement;
+ /* do not rebuild under somebody's typing */
+ if(!force&&key===shown&&act&&act.tagName==="INPUT"&&root.contains(act)){$("own-note").textContent=note;return}
+ shown=key;const y=root.scrollTop;
+ let h=`<div class="own-box"><div class="own-head"><b>♛ OWNER${boss?" PANEL":""}</b><button data-a="close">Close</button></div>`;
+ if(!boss){
+  h+=`<p>One code unlocks everything below</p><div class="own-three"><span>👑 Owner panel</span><span>🏎 Vortex Zero</span><span>⚡ Owner perks</span></div>`+
+   (fbState==="off"?`<p>Cannot reach the online service. Check your internet.</p><button data-a="retry">Try again</button>`:`<input id="ocode" type="password" maxlength="40" placeholder="Owner code" autocomplete="off" aria-label="Owner code"><button class="own-gold" data-a="unlock">Unlock</button>`);
+ }else{
+  h+=`<div class="own-tabs">${["events","message","perks","history"].map(t=>`<button data-a="tab" data-v="${t}" class="${t===tab?"on":""}">${t==="perks"?"MY PERKS":t.toUpperCase()}</button>`).join("")}</div><p class="own-sub">Players online: <b id="own-n">${onlineN}</b> · <span id="own-left"></span></p>`;
+  if(tab==="events"){
+   h+=`<h4>My events</h4><div class="own-grid">${[0,1,2,3,4,5].map(i=>{const s=slots[i];return s?`<div class="own-slot"><b>${esc(s.name)}</b><small>${esc(fxText(s.fx))} · ${s.mins} min</small><div><button class="own-gold" data-a="go" data-v="${i}">Start</button><button data-a="edit" data-v="${i}">Edit</button><button data-a="del" data-v="${i}">✕</button></div></div>`:`<div class="own-slot empty">Empty slot</div>`}).join("")}</div>`+
+    `<h4>Event maker</h4><input id="own-name" maxlength="30" placeholder="Event name" autocomplete="off" aria-label="Event name" value="${esc(draft.name)}"><div class="own-chips">${FXLIST.map(([k,v,l],i)=>`<button data-a="fx" data-v="${i}" aria-pressed="${draft.fx[k]===v}" class="${draft.fx[k]===v?"on":""}">${l}</button>`).join("")}</div>`+
+    `<div class="own-chips">${[1,5,10].map(m=>`<button data-a="mins" data-v="${m}" class="${draft.mins===m?"on":""}">${m} min</button>`).join("")}</div>`+
+    `<div class="own-chips"><button data-a="save">Save to a slot</button><button class="own-gold" data-a="launch">Launch now</button><button class="own-red" data-a="stop">Stop all events</button></div><p class="own-sub">Events start for everyone after a 3 second countdown. Traffic and car effects do nothing in Swim mode.</p>`;
+  }else if(tab==="message"){
+   h+=`<h4>Message to everyone</h4><input id="own-msg" maxlength="80" placeholder="Type your announcement" autocomplete="off" aria-label="Announcement"><button class="own-gold" data-a="send">Send</button><p class="own-sub">Shows in gold with your crown on every screen that has the game open.</p>`;
+  }else if(tab==="perks"){
+   h+=`<h4>My perks</h4>${PERKS().map(([k,l,on])=>`<button class="own-perk ${on?"on":""}" data-a="perk" data-v="${k}" aria-pressed="${!!on}"><span>${l}</span><b>${on?"ON":"OFF"}</b></button>`).join("")}<button data-a="lock">Lock this device</button>`;
+  }else{
+   h+=`<h4>History</h4>${hist.slice(0,30).map(x=>`<div class="own-row">${esc(short(x.text,200))}<small>${esc(new Date(+x.at||0).toLocaleString())}</small></div>`).join("")||`<p class="own-sub">Nothing sent yet.</p>`}`;
+  }
+ }
+ root.innerHTML=h+`<p id="own-note" role="status">${esc(note)}</p></div>`;root.scrollTop=y;evTick();
+}
+$("own").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;note="";
+ if(a==="close")closePanel();else if(a==="retry"){fbState="loading";drawPanel(true);fbStart()}else if(a==="unlock")unlock();else if(a==="lock")lockOwner();
+ else if(a==="tab"){tab=v;drawPanel(true)}else if(a==="perk")perk(v);else if(a==="send")sendGold();else if(a==="stop")stopAll();
+ else if(a==="fx"){const[k,x]=FXLIST[v];if(draft.fx[k]===x)delete draft.fx[k];else draft.fx[k]=x;drawPanel(true)}
+ else if(a==="mins"){draft.mins=+v;drawPanel(true)}else if(a==="launch")launch(draft);
+ else if(a==="go"){if(slots[v])launch(slots[v])}
+ else if(a==="edit"){const s=slots[v];if(s){draft={name:s.name,mins:s.mins,fx:{...s.fx},slot:+v};drawPanel(true);$("own-name").scrollIntoView({block:"center"})}}
+ else if(a==="del"){F.d.remove(F.at("owner/slots/"+v)).catch(failed)}
+ else if(a==="save"){
+  const name=short(draft.name,30),fx=cleanFx(draft.fx),free=draft.slot!==undefined?draft.slot:[0,1,2,3,4,5].find(i=>!slots[i]);
+  if(!name||!Object.keys(fx).length)say2("Give it a name and tick at least one effect.");else if(free===undefined)say2("All 6 slots are full. Delete one with ✕ first.");
+  else F.d.set(F.at("owner/slots/"+free),{name,mins:draft.mins,fx}).then(()=>{draft={name:"",mins:5,fx:{}};say2("Saved to slot "+(free+1)+".")},failed)}
+});
+$("own").addEventListener("input",e=>{if(e.target.id==="own-name")draft.name=e.target.value});
+$("own").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"){if(e.target.id==="ocode")unlock();else if(e.target.id==="own-msg")sendGold()}});
+$("own").addEventListener("keyup",e=>e.stopPropagation());
+$("ownopen").onclick=openPanel;$("ownhome").onclick=openPanel;
 pro.ui();reset();menu();size();hud();renderBoard();renderRoom();connect();requestAnimationFrame(loop);
-(async()=>{let v="",c="";try{v=localStorage.gr_owner||"";c=localStorage.gr_vz||""}catch(e){}if(c&&await matches(c,CAR_HASH))setVip(true);if(v&&await isOwnerCode(v)){await loadOwnerKey(v);setOwner(true)}})();
+(async()=>{let v="",c="";try{v=localStorage.gr_owner||"";c=localStorage.gr_vz||""}catch(e){}if(c&&await matches(c,CAR_HASH))setVip(true);try{delete localStorage.gr_owner}catch(e){}})();
+fbStart();
 idb("readonly",st=>st.getAll()).then(l=>{songs=l||[];if(screen==="settings")menu()}).catch(()=>{});
 })();
 </script>
